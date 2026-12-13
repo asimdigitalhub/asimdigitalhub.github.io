@@ -1,0 +1,1974 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Screenshot Editor — Asim Digital Hub</title>
+<meta name="description" content="Free online screenshot editor by Asim Safeer — Asim Digital Hub (asimdigitalhub). Crop, blur, arrow, text aur background frame, seedha browser mein. WhatsApp: 0340 8426817" />
+<meta name="author" content="Asim Safeer — Asim Digital Hub" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#edf0f7; --panel:#ffffff; --panel2:#f4f6fb; --ink:#121826; --muted:#667085;
+    --line:#dbe1ee; --accent:#5b5bd6; --accent-ink:#ffffff; --coral:#ff5a47; --teal:#009e86;
+    --stage:#dfe5f2; --shadow:0 18px 45px rgba(18,24,40,.14); --radius:16px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0b101d; --panel:#141b2c; --panel2:#1a2338; --ink:#f2f5ff; --muted:#9aa7c2;
+      --line:#27324d; --accent:#7c7cf4; --accent-ink:#0b101d; --stage:#0e1526;
+      --shadow:0 18px 45px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Manrope",system-ui,sans-serif; background:var(--bg); color:var(--ink);
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    -webkit-font-smoothing:antialiased;
+  }
+  button,input,select{font:inherit;color:inherit}
+  button{cursor:pointer}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  :focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:2px}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:12px;
+    padding:10px 16px;background:color-mix(in srgb,var(--panel) 88%,transparent);
+    backdrop-filter:blur(14px);border-bottom:1px solid var(--line);
+  }
+  .brand{display:flex;align-items:center;gap:11px;min-width:0;margin-right:auto}
+  .brand .mark{
+    width:40px;height:40px;flex:0 0 40px;border-radius:12px;display:grid;place-items:center;
+    background:var(--accent);color:#fff;
+  }
+  .brand h1{font-family:"Archivo",sans-serif;font-size:19px;line-height:1.1;margin:0;letter-spacing:-.02em;white-space:nowrap}
+  .brand p{margin:2px 0 0;font-size:12.5px;color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hbtn{
+    min-height:40px;padding:0 14px;border-radius:11px;border:1px solid var(--line);
+    background:var(--panel);font-weight:800;font-size:14px;display:inline-flex;align-items:center;gap:7px;
+  }
+  .hbtn:hover{border-color:var(--accent)}
+  .hbtn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  @media (prefers-color-scheme:dark){.hbtn.primary{color:#0b101d}}
+  .hbtn.icon-only{padding:0 11px}
+  .hbtn svg{width:18px;height:18px;flex:0 0 auto}
+
+  .brand .mark{font-family:"Archivo",sans-serif;font-weight:800;font-size:13px;letter-spacing:.03em}
+  a.hbtn{text-decoration:none}
+  .hbtn.wa{color:#0b7a43;border-color:color-mix(in srgb,#1faa55 55%,var(--line))}
+  .hbtn.wa:hover{border-color:#1faa55}
+  @media (prefers-color-scheme:dark){.hbtn.wa{color:#4be38a}}
+  .owner-card{
+    display:flex;align-items:center;gap:16px;margin-top:28px;padding:20px 22px;text-align:left;
+    background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);
+  }
+  .owner-card .mark{
+    width:56px;height:56px;flex:0 0 56px;border-radius:16px;display:grid;place-items:center;
+    background:var(--accent);color:#fff;font-family:"Archivo",sans-serif;font-weight:800;font-size:16px;letter-spacing:.03em;
+  }
+  .owner-card h3{font-family:"Archivo",sans-serif;font-size:19px;margin:0 0 3px;letter-spacing:-.02em}
+  .owner-card p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.55;font-weight:600}
+  .owner-card .wa-cta{
+    margin-left:auto;flex:0 0 auto;min-height:50px;padding:0 20px;border-radius:14px;
+    background:#1faa55;color:#fff;font-weight:800;font-size:15px;text-decoration:none;
+    display:inline-flex;align-items:center;gap:9px;white-space:nowrap;
+  }
+  .owner-card .wa-cta svg{width:19px;height:19px}
+  .export-note a{color:var(--teal);font-weight:800;text-decoration:none}
+  @media (max-width:640px){
+    .owner-card{flex-wrap:wrap;padding:18px}
+    .owner-card .wa-cta{margin-left:0;width:100%;justify-content:center}
+  }
+
+  /* ---------- empty state ---------- */
+  #emptyState{max-width:880px;margin:0 auto;padding:34px 18px 60px}
+  .hero{text-align:center;margin-bottom:26px}
+  .hero h2{font-family:"Archivo",sans-serif;font-size:clamp(30px,6vw,48px);line-height:1.05;letter-spacing:-.03em;margin:0 0 12px}
+  .hero h2 .hl{color:var(--accent)}
+  .hero p{margin:0 auto;max-width:560px;color:var(--muted);font-size:16.5px;line-height:1.55;font-weight:600}
+  .drop-card{
+    border:2.5px dashed color-mix(in srgb,var(--accent) 55%,var(--line));border-radius:24px;
+    background:var(--panel);padding:44px 24px;text-align:center;box-shadow:var(--shadow);
+    transition:border-color .15s,transform .15s;
+  }
+  .drop-card.dragging{border-color:var(--coral);transform:scale(1.01)}
+  .drop-card .big-icon{
+    width:76px;height:76px;margin:0 auto 16px;border-radius:22px;display:grid;place-items:center;
+    background:color-mix(in srgb,var(--accent) 13%,var(--panel));color:var(--accent);
+  }
+  .drop-card h3{font-family:"Archivo",sans-serif;font-size:22px;margin:0 0 8px;letter-spacing:-.02em}
+  .drop-card p{margin:0 0 22px;color:var(--muted);font-weight:600;line-height:1.55}
+  kbd{
+    font-family:"JetBrains Mono",monospace;font-size:12px;background:var(--panel2);
+    border:1px solid var(--line);border-bottom-width:2.5px;border-radius:6px;padding:1px 7px;
+  }
+  .cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .cta{
+    min-height:50px;padding:0 24px;border-radius:14px;border:1px solid var(--line);
+    background:var(--panel);font-weight:800;font-size:15.5px;display:inline-flex;align-items:center;gap:9px;
+  }
+  .cta.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  @media (prefers-color-scheme:dark){.cta.primary{color:#0b101d}}
+  .cta svg{width:20px;height:20px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .step .num{
+    width:30px;height:30px;border-radius:9px;display:grid;place-items:center;margin-bottom:10px;
+    background:color-mix(in srgb,var(--teal) 15%,var(--panel));color:var(--teal);
+    font-family:"Archivo",sans-serif;font-weight:800;font-size:15px;
+  }
+  .step h4{margin:0 0 5px;font-size:15.5px}
+  .step p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.5;font-weight:600}
+  .feature-line{margin-top:22px;text-align:center;color:var(--muted);font-size:13.5px;font-weight:700;line-height:1.9}
+  .feature-line span{white-space:nowrap}
+  .feature-line .dot{color:var(--coral);margin:0 7px}
+
+  /* ---------- editor layout ---------- */
+  #editor{display:none}
+  #editor.open{display:grid;grid-template-columns:96px minmax(0,1fr) 302px;height:calc(100dvh - 61px)}
+  .toolbar{
+    background:var(--panel);border-right:1px solid var(--line);padding:12px 10px;
+    display:flex;flex-direction:column;gap:4px;overflow-y:auto;
+  }
+  .tool{
+    min-height:52px;border:1px solid transparent;background:transparent;border-radius:13px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    font-size:11px;font-weight:800;color:var(--muted);padding:6px 2px;
+  }
+  .tool svg{width:21px;height:21px}
+  .tool:hover{background:var(--panel2);color:var(--ink)}
+  .tool[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 14%,var(--panel));color:var(--accent);border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+
+  .stage-col{display:flex;flex-direction:column;min-width:0;min-height:0}
+  .stage-bar{
+    display:flex;align-items:center;gap:8px;padding:9px 14px;flex-wrap:wrap;
+    background:var(--panel);border-bottom:1px solid var(--line);
+  }
+  .stage-bar .info{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--muted);font-weight:700;margin-right:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .zbtn{min-width:38px;min-height:38px;padding:0 11px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-weight:800;font-size:13.5px}
+  .zbtn:hover{border-color:var(--accent)}
+  #zoomLabel{font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:700;color:var(--muted);min-width:52px;text-align:center}
+  .stage-wrap{
+    flex:1;min-height:0;overflow:auto;display:grid;place-items:center;padding:22px;
+    background:
+      radial-gradient(circle,color-mix(in srgb,var(--muted) 26%,transparent) 1.2px,transparent 1.3px) 0 0/22px 22px,
+      var(--stage);
+  }
+  .stage-wrap.dragging{outline:3px dashed var(--coral);outline-offset:-10px}
+  #canvasHolder{position:relative;line-height:0}
+  #stageCanvas{
+    background:repeating-conic-gradient(#c9d1e2 0% 25%,#e7ebf4 0% 50%) 0 0/22px 22px;
+    box-shadow:0 22px 55px rgba(10,15,30,.30);border-radius:4px;touch-action:none;cursor:crosshair;
+  }
+  #cropBar{
+    position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:none;gap:8px;
+    background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:var(--shadow);line-height:normal;
+  }
+  #cropBar.show{display:flex}
+  #cropBar button{min-height:42px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-weight:800}
+  #cropBar .apply{background:var(--teal);border-color:var(--teal);color:#fff}
+
+  /* ---------- properties ---------- */
+  .props{background:var(--panel);border-left:1px solid var(--line);overflow-y:auto;padding:16px 16px 34px}
+  .props section{padding:15px 0;border-bottom:1px solid var(--line)}
+  .props section:first-child{padding-top:2px}
+  .props section:last-child{border-bottom:none}
+  .props h3{font-family:"Archivo",sans-serif;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+  .swatches{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .swatch{width:36px;height:36px;border-radius:11px;border:2.5px solid transparent;padding:0;position:relative}
+  .swatch[aria-pressed="true"]{border-color:var(--ink);transform:scale(1.08)}
+  input.color-pick{
+    width:40px;height:40px;border-radius:11px;border:1px solid var(--line);padding:0;cursor:pointer;
+    background:conic-gradient(#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00);appearance:none;-webkit-appearance:none;
+  }
+  input.color-pick::-webkit-color-swatch-wrapper{padding:0}
+  input.color-pick::-webkit-color-swatch{border:none;border-radius:10px;background:transparent}
+  input.color-pick::-moz-color-swatch{border:none;border-radius:10px;background:transparent}
+  .slider-row{display:grid;grid-template-columns:86px 1fr 42px;align-items:center;gap:10px;margin-top:13px}
+  .slider-row label{font-size:13.5px;font-weight:800}
+  .slider-row output{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;color:var(--muted);text-align:right}
+  input[type="range"]{width:100%;accent-color:var(--accent);min-height:36px;margin:0}
+  .text-input{
+    width:100%;min-height:46px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);
+    padding:0 14px;font-weight:700;font-size:15px;
+  }
+  .hint{font-size:12.5px;color:var(--muted);font-weight:600;line-height:1.5;margin:9px 0 0}
+  .btn-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .pbtn{
+    min-height:44px;padding:0 10px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);
+    font-weight:800;font-size:13.5px;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  }
+  .pbtn:hover{border-color:var(--accent)}
+  .pbtn svg{width:17px;height:17px;flex:0 0 auto}
+  .pbtn.danger{color:var(--coral)}
+  .pbtn.wide{grid-column:1/-1}
+  .check-row{display:flex;align-items:center;gap:10px;min-height:42px;font-weight:800;font-size:14px;cursor:pointer;margin-top:6px}
+  .check-row input{width:21px;height:21px;accent-color:var(--accent);margin:0}
+  .bg-presets{display:flex;gap:8px;flex-wrap:wrap}
+  .bg-preset{width:44px;height:44px;border-radius:12px;border:2.5px solid var(--line);padding:0}
+  .bg-preset[aria-pressed="true"]{border-color:var(--accent);transform:scale(1.07)}
+  select.format{
+    width:100%;min-height:46px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);
+    padding:0 12px;font-weight:800;margin-bottom:10px;
+  }
+  .download-big{
+    width:100%;min-height:54px;border:none;border-radius:14px;background:var(--accent);color:#fff;
+    font-family:"Archivo",sans-serif;font-weight:800;font-size:16.5px;display:flex;align-items:center;justify-content:center;gap:9px;
+  }
+  @media (prefers-color-scheme:dark){.download-big{color:#0b101d}}
+  .download-big svg{width:20px;height:20px}
+  .export-note{font-size:12.5px;color:var(--muted);font-weight:600;line-height:1.55;margin:11px 0 0;text-align:center}
+
+  .ocr-status{
+    background:var(--panel2);border:1px solid var(--line);border-radius:12px;
+    padding:11px 13px;font-size:13px;font-weight:700;color:var(--muted);line-height:1.55;margin:11px 0;
+  }
+  .pbtn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+  .pbtn.primary:hover{border-color:var(--teal)}
+  #toast{
+    position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translate(-50%,16px);background:var(--ink);color:var(--bg);font-weight:800;font-size:14px;
+    padding:13px 20px;border-radius:13px;box-shadow:var(--shadow);opacity:0;pointer-events:none;
+    transition:opacity .2s,transform .2s;z-index:60;max-width:min(92vw,460px);text-align:center;
+  }
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:900px){
+    header{gap:7px;padding:9px 12px}
+    .brand{gap:0}
+    .brand .mark{display:none}
+    .brand p{display:none}
+    .brand h1{font-size:14px;overflow:hidden;text-overflow:ellipsis}
+    .hbtn .lbl{display:none}
+    .hbtn{padding:0 10px;min-width:40px;justify-content:center}
+    .stage-bar .info{flex:1 1 100%;margin-right:0}
+    #editor.open{display:flex;flex-direction:column;height:auto}
+    .toolbar{
+      display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;
+      border-right:none;border-bottom:1px solid var(--line);
+      padding:9px;overflow:visible;
+    }
+    .tool{min-width:0;min-height:50px;font-size:10px;padding:6px 0}
+    .tool span{white-space:nowrap}
+    .stage-wrap{height:56dvh;flex:none;padding:14px}
+    .props{border-left:none;border-top:1px solid var(--line);overflow:visible}
+    .steps{grid-template-columns:1fr}
+    #emptyState{padding-top:24px}
+    .drop-card{padding:34px 18px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="mark" aria-hidden="true">ADH</div>
+    <div>
+      <h1>Asim Digital Hub</h1>
+      <p>Screenshot Editor &middot; by Asim Safeer</p>
+    </div>
+  </div>
+  <button class="hbtn icon-only" id="btnUndo" title="Undo (Ctrl+Z)" aria-label="Undo" disabled>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
+  </button>
+  <button class="hbtn icon-only" id="btnRedo" title="Redo (Ctrl+Y)" aria-label="Redo" disabled>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg>
+  </button>
+  <a class="hbtn wa" href="https://wa.me/923408426817" target="_blank" rel="noopener" title="WhatsApp: 0340 8426817" aria-label="WhatsApp par Asim Safeer se rabta karein — 0340 8426817">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    <span class="lbl">WhatsApp</span>
+  </a>
+  <button class="hbtn" id="btnUploadHeader">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
+    <span class="lbl">Upload</span>
+  </button>
+  <button class="hbtn primary" id="btnDownloadHeader" disabled>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+    <span class="lbl">Download</span>
+  </button>
+</header>
+
+<input type="file" id="fileInput" accept="image/*" hidden>
+
+<!-- ============ EMPTY STATE ============ -->
+<main id="emptyState">
+  <div class="hero">
+    <h2>Screenshot upload karein,<br><span class="hl">edit karein, download karein</span></h2>
+    <p>Screenshot ke andar likha <strong>text tap karke badlein</strong> — is ke ilawa crop, blur, arrow aur background frame. Sab kuch free, seedha aap ke browser mein; image kahin upload nahi hoti.</p>
+  </div>
+
+  <div class="drop-card" id="dropCard">
+    <div class="big-icon" aria-hidden="true">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>
+    </div>
+    <h3>Screenshot yahan drop karein</h3>
+    <p>Ya file choose karein — computer par <kbd>Ctrl</kbd> + <kbd>V</kbd> se paste bhi ho jata hai.<br>PNG, JPG, WEBP sab chalega.</p>
+    <div class="cta-row">
+      <button class="cta primary" id="btnUploadEmpty">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
+        Screenshot Upload Karein
+      </button>
+      <button class="cta" id="btnSample">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+        Sample se Try Karein
+      </button>
+    </div>
+  </div>
+
+  <div class="steps">
+    <div class="step"><div class="num">1</div><h4>Upload</h4><p>Phone ya computer se koi bhi screenshot ya photo choose karein.</p></div>
+    <div class="step"><div class="num">2</div><h4>Edit</h4><p>Screenshot ke text par tap karke naya text likhein, number blur karein, arrow se highlight karein.</p></div>
+    <div class="step"><div class="num">3</div><h4>Download</h4><p>PNG ya JPG mein save karein, ya seedha copy karke kahin paste kar dein.</p></div>
+  </div>
+
+  <p class="feature-line">
+    <span>Screenshot Text Edit</span><span class="dot">&bull;</span><span>Crop</span><span class="dot">&bull;</span><span>Blur / Pixelate</span><span class="dot">&bull;</span><span>Arrow &amp; Text</span><span class="dot">&bull;</span><span>Draw &amp; Highlight</span><span class="dot">&bull;</span><span>Filters</span><span class="dot">&bull;</span><span>Background Frame</span>
+  </p>
+
+  <div class="owner-card">
+    <div class="mark" aria-hidden="true">ADH</div>
+    <div>
+      <h3>Asim Digital Hub</h3>
+      <p><strong>Asim Safeer</strong> (asimdigitalhub)<br>
+      Ye free editor Asim Digital Hub ki taraf se hai — kisi kaam ya service ke liye WhatsApp par rabta karein.</p>
+    </div>
+    <a class="wa-cta" href="https://wa.me/923408426817" target="_blank" rel="noopener" aria-label="WhatsApp par Asim Safeer se rabta karein — 0340 8426817">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      WhatsApp: 0340 8426817
+    </a>
+  </div>
+</main>
+
+<!-- ============ EDITOR ============ -->
+<div id="editor">
+  <nav class="toolbar" id="toolbar" aria-label="Editing tools"></nav>
+
+  <div class="stage-col">
+    <div class="stage-bar">
+      <span class="info" id="imgInfo">—</span>
+      <button class="zbtn" id="btnZoomOut" aria-label="Zoom out">&minus;</button>
+      <span id="zoomLabel">Fit</span>
+      <button class="zbtn" id="btnZoomIn" aria-label="Zoom in">+</button>
+      <button class="zbtn" id="btnZoomFit">Fit</button>
+    </div>
+    <div class="stage-wrap" id="stageWrap">
+      <div id="canvasHolder">
+        <canvas id="stageCanvas" width="800" height="600"></canvas>
+        <div id="cropBar">
+          <button class="apply" id="btnCropApply">Crop Apply Karein</button>
+          <button id="btnCropCancel">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="props" aria-label="Properties">
+    <section>
+      <h3>Screenshot ka Text Badlein</h3>
+      <p class="hint" style="margin-top:0">Screenshot load hote hi us ka text khud pehchana jata hai. <strong>Edit Text</strong> tool se kisi text wale box par tap karein, naya text likhein aur Apply kar dein — purana text usi jagah, usi size aur rang mein badal jayega.</p>
+      <div class="btn-grid" style="margin-top:12px">
+        <button class="pbtn wide" id="btnOcr">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8h8"/><path d="M7 12h10"/><path d="M7 16h6"/></svg>
+          Text Dobara Pehchanein (OCR)
+        </button>
+      </div>
+      <div class="ocr-status" id="ocrStatus" role="status" aria-live="polite">Screenshot load karein — text khud pehchana jayega.</div>
+      <input class="text-input" id="ocrTextInput" type="text" placeholder="Naya text yahan likhein…" maxlength="160" autocomplete="off" aria-label="Naya text">
+      <div class="btn-grid" style="margin-top:10px">
+        <button class="pbtn primary" id="btnOcrApply" disabled>Text Badlein</button>
+        <button class="pbtn" id="btnOcrRevert" disabled>Original Wapas</button>
+      </div>
+      <p class="hint">Agar koi text pehchana na jaye to <strong>Edit Text</strong> tool se us text ke gird drag karke khud box bana lein. Naya text khaali chhor kar Apply karne se purana text mit jayega.</p>
+    </section>
+
+    <section>
+      <h3>Rang aur Size</h3>
+      <div class="swatches" id="swatches"></div>
+      <div class="slider-row">
+        <label for="sizeRange">Line size</label>
+        <input type="range" id="sizeRange" aria-label="Line size" min="2" max="48" step="1" value="7">
+        <output id="sizeVal">7</output>
+      </div>
+      <div class="slider-row">
+        <label for="fontRange">Text size</label>
+        <input type="range" id="fontRange" aria-label="Text size" min="14" max="120" step="1" value="42">
+        <output id="fontVal">42</output>
+      </div>
+      <label class="check-row"><input type="checkbox" id="fillToggle" aria-label="Shape ke andar rang bharein"> Shape ke andar rang bharein</label>
+    </section>
+
+    <section>
+      <h3>Text Likhein</h3>
+      <input class="text-input" id="textInput" type="text" placeholder="Yahan text likhein…" maxlength="120" autocomplete="off">
+      <p class="hint">Text likh kar <strong>Text</strong> tool se screenshot par click karein — text wahan lag jayega. Laga hua text select karke yahin se badal bhi sakte hain.</p>
+    </section>
+
+    <section>
+      <h3>Image</h3>
+      <div class="btn-grid">
+        <button class="pbtn" id="btnRotate">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>
+          Rotate
+        </button>
+        <button class="pbtn" id="btnFlipH">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="m8 7-4 5 4 5"/><path d="m16 7 4 5-4 5"/></svg>
+          Flip ↔
+        </button>
+        <button class="pbtn" id="btnFlipV">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18"/><path d="m7 8 5-4 5 4"/><path d="m7 16 5 4 5-4"/></svg>
+          Flip ↕
+        </button>
+        <button class="pbtn" id="btnDeleteObj">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg>
+          Selected Delete
+        </button>
+        <button class="pbtn danger wide" id="btnClear">Saari drawing saaf karein</button>
+      </div>
+      <p class="hint"><strong>Select</strong> tool se kisi bhi cheez ko pakad kar move karein, neeche-dahine kone se size badlein. <strong>Eraser</strong> se drawing mita dein.</p>
+    </section>
+
+    <section>
+      <h3>Filters</h3>
+      <div class="slider-row"><label for="fBrightness">Brightness</label><input type="range" id="fBrightness" aria-label="Brightness" data-filter="brightness" min="40" max="180" value="100"><output>100</output></div>
+      <div class="slider-row"><label for="fContrast">Contrast</label><input type="range" id="fContrast" aria-label="Contrast" data-filter="contrast" min="40" max="180" value="100"><output>100</output></div>
+      <div class="slider-row"><label for="fSaturate">Rang (Saturation)</label><input type="range" id="fSaturate" aria-label="Rang saturation" data-filter="saturate" min="0" max="220" value="100"><output>100</output></div>
+      <div class="slider-row"><label for="fGrayscale">Black &amp; White</label><input type="range" id="fGrayscale" aria-label="Black and white" data-filter="grayscale" min="0" max="100" value="0"><output>0</output></div>
+      <div class="btn-grid" style="margin-top:12px">
+        <button class="pbtn wide" id="btnResetFilters">Filters reset karein</button>
+      </div>
+    </section>
+
+    <section>
+      <h3>Background Frame</h3>
+      <div class="bg-presets" id="bgPresets"></div>
+      <div class="slider-row">
+        <label for="padRange">Padding</label>
+        <input type="range" id="padRange" aria-label="Background padding" min="0" max="220" step="2" value="0">
+        <output id="padVal">0</output>
+      </div>
+      <div class="slider-row">
+        <label for="radiusRange">Gol kone</label>
+        <input type="range" id="radiusRange" aria-label="Gol kone" min="0" max="90" step="1" value="0">
+        <output id="radiusVal">0</output>
+      </div>
+      <label class="check-row"><input type="checkbox" id="shadowToggle" aria-label="Shadow lagayein"> Shadow lagayein</label>
+      <p class="hint">Background rang choose karke padding badhayein — screenshot ek khoobsurat frame mein aa jayega, social media ke liye perfect.</p>
+    </section>
+
+    <section>
+      <h3>Download</h3>
+      <select class="format" id="formatSelect" aria-label="Download format">
+        <option value="png">PNG — best quality</option>
+        <option value="jpeg">JPG — chhoti file</option>
+        <option value="webp">WEBP — sab se chhoti</option>
+      </select>
+      <label class="check-row" style="margin:0 0 12px"><input type="checkbox" id="watermarkToggle" aria-label="Asim Digital Hub watermark lagayein" checked> Asim Digital Hub watermark lagayein</label>
+      <button class="download-big" id="btnDownload">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+        Download Karein
+      </button>
+      <div class="btn-grid" style="margin-top:10px">
+        <button class="pbtn" id="btnCopy">Copy karein</button>
+        <button class="pbtn" id="btnNewImage">Nayi image</button>
+      </div>
+      <p class="export-note">Edit ki hui image seedha aap ke device par save hogi.<br>
+      Banaya gaya: <strong>Asim Safeer — Asim Digital Hub</strong> (asimdigitalhub)<br>
+      WhatsApp: <a href="https://wa.me/923408426817" target="_blank" rel="noopener">0340 8426817</a></p>
+    </section>
+  </aside>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script async src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" onerror="window.__ocrScriptFailed=true"></script>
+<script>
+(function(){
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+var clamp = function(v,a,b){ return Math.max(a, Math.min(b, v)); };
+var clone = function(o){ return JSON.parse(JSON.stringify(o)); };
+
+var TOOLS = [
+  {id:"select",    label:"Select",    key:"v", icon:'<path d="m4 3 7.5 18 2.4-7.6L21.5 11z"/><path d="m13.9 13.4 4.6 4.6"/>'},
+  {id:"pen",       label:"Draw",      key:"p", icon:'<path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/>'},
+  {id:"highlight", label:"Highlight", key:"h", icon:'<path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/>'},
+  {id:"arrow",     label:"Arrow",     key:"a", icon:'<path d="M5 19 19 5"/><path d="M9 5h10v10"/>'},
+  {id:"line",      label:"Line",      key:"l", icon:'<path d="M5 19 19 5"/>'},
+  {id:"rect",      label:"Box",       key:"r", icon:'<rect x="3" y="5" width="18" height="14" rx="2"/>'},
+  {id:"ellipse",   label:"Circle",    key:"o", icon:'<circle cx="12" cy="12" r="9"/>'},
+  {id:"text",      label:"Text",      key:"t", icon:'<path d="M5 6V4h14v2"/><path d="M12 4v16"/><path d="M9 20h6"/>'},
+  {id:"ocredit",   label:"Edit Text", key:"g", icon:'<path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8h8"/><path d="M7 12h10"/><path d="M7 16h6"/>'},
+  {id:"blur",      label:"Blur",      key:"b", icon:'<path d="M3 12c2-4 4-4 6 0s4 4 6 0 4-4 6 0"/><path d="M3 18c2-4 4-4 6 0s4 4 6 0 4-4 6 0"/><path d="M3 6c2-4 4-4 6 0s4 4 6 0 4-4 6 0"/>'},
+  {id:"pixelate",  label:"Pixelate",  key:"x", icon:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7" fill="currentColor" stroke="none"/><rect x="3" y="14" width="7" height="7" fill="currentColor" stroke="none"/><rect x="14" y="14" width="7" height="7"/>'},
+  {id:"eraser",    label:"Eraser",    key:"e", icon:'<path d="m7 21-4.3-4.3a2.4 2.4 0 0 1 0-3.4l9.6-9.6a2.4 2.4 0 0 1 3.4 0l5.6 5.6a2.4 2.4 0 0 1 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/>'},
+  {id:"crop",      label:"Crop",      key:"c", icon:'<path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/>'}
+];
+var COLORS = ["#ff3b30","#ff9500","#ffd60a","#30d158","#00b3a4","#0a84ff","#5b5bd6","#bf5af2","#ff375f","#111111","#ffffff"];
+var BG_PRESETS = [
+  {id:"none",   label:"Koi background nahi", css:"repeating-conic-gradient(#c9d1e2 0% 25%,#fff 0% 50%) 0 0/14px 14px"},
+  {id:"dark",   label:"Dark",   css:"#141a2e"},
+  {id:"light",  label:"White",  css:"#ffffff"},
+  {id:"sunset", label:"Sunset", css:"linear-gradient(135deg,#ff9966,#ff5e8a)"},
+  {id:"ocean",  label:"Ocean",  css:"linear-gradient(135deg,#2193b0,#6dd5ed)"},
+  {id:"grape",  label:"Grape",  css:"linear-gradient(135deg,#5b5bd6,#bf5af2)"},
+  {id:"mint",   label:"Mint",   css:"linear-gradient(135deg,#11998e,#a8e063)"},
+  {id:"sand",   label:"Sand",   css:"linear-gradient(135deg,#f6d365,#fda085)"}
+];
+
+var state = {
+  base:null, baseId:0, fileName:"screenshot",
+  objects:[], selectedId:null, tool:"pen",
+  color:"#ff3b30", size:7, fontSize:42, fill:false,
+  filters:{brightness:100,contrast:100,saturate:100,grayscale:0},
+  bg:"none", padding:0, radius:0, shadow:false, watermark:true,
+  zoomScale:null, /* null = fit */
+  ocrRegions:[], selectedRegionId:null
+};
+var uid = 1;
+var history = [], future = [];
+var baseVersions = new Map();
+var baseSeq = 0;
+var draft = null, cropRect = null, drag = null;
+var ocrRunning = false, ocrWorkerPromise = null, ocrDraftRect = null, ocrRunSeq = 0, ocrLastError = null;
+var filteredCache = {key:"", canvas:null};
+var lastFitScale = 1;
+
+var canvas = $("stageCanvas"), ctx = canvas.getContext("2d");
+var measureCtx = document.createElement("canvas").getContext("2d");
+
+/* ---------------- toast ---------------- */
+var toastTimer = null;
+function toast(msg){
+  var t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2600);
+}
+
+/* ---------------- build toolbar / swatches / bg ---------------- */
+var toolbar = $("toolbar");
+TOOLS.forEach(function(tool){
+  var b = document.createElement("button");
+  b.className = "tool"; b.dataset.tool = tool.id;
+  b.setAttribute("aria-pressed", tool.id === state.tool ? "true" : "false");
+  b.title = tool.label + " (" + tool.key.toUpperCase() + ")";
+  b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + tool.icon + "</svg><span>" + tool.label + "</span>";
+  b.addEventListener("click", function(){ setTool(tool.id); });
+  toolbar.appendChild(b);
+});
+function setTool(id){
+  state.tool = id;
+  if (id !== "crop"){ cropRect = null; $("cropBar").classList.remove("show"); }
+  Array.prototype.forEach.call(toolbar.children, function(b){
+    b.setAttribute("aria-pressed", b.dataset.tool === id ? "true" : "false");
+  });
+  canvas.style.cursor = id === "select" ? "default" : (id === "text" ? "text" : (id === "ocredit" ? "pointer" : "crosshair"));
+  if (id === "crop") toast("Crop: screenshot par drag karke hissa choose karein");
+  if (id === "blur" || id === "pixelate") toast((id === "blur" ? "Blur" : "Pixelate") + ": chhupane wali jagah par drag karein");
+  if (id === "ocredit" && state.ocrRegions && state.ocrRegions.length)
+    toast("Edit Text: text wale box par tap karein, phir naya text likhein");
+  render();
+}
+
+var swatches = $("swatches");
+COLORS.forEach(function(c){
+  var b = document.createElement("button");
+  b.className = "swatch"; b.style.background = c; b.dataset.color = c;
+  b.setAttribute("aria-label", "Rang " + c);
+  b.setAttribute("aria-pressed", c === state.color ? "true" : "false");
+  b.addEventListener("click", function(){ setColor(c, true); });
+  swatches.appendChild(b);
+});
+var colorInputEl = document.createElement("input");
+colorInputEl.type = "color";
+colorInputEl.id = "colorInput";
+colorInputEl.className = "color-pick";
+colorInputEl.value = "#ff3b30";
+colorInputEl.title = "Apna rang choose karein";
+colorInputEl.setAttribute("aria-label", "Custom rang choose karein");
+swatches.appendChild(colorInputEl);
+
+function setColor(c, applyToSelected){
+  state.color = c;
+  Array.prototype.forEach.call(swatches.querySelectorAll(".swatch"), function(b){
+    b.setAttribute("aria-pressed", b.dataset.color === c ? "true" : "false");
+  });
+  var ci = $("colorInput"); if (ci && ci.value !== c) ci.value = c;
+  if (applyToSelected){
+    var sel = selectedObj();
+    if (sel && sel.color !== undefined){ sel.color = c; pushHistory(); render(); }
+  }
+}
+
+var bgPresetsEl = $("bgPresets");
+BG_PRESETS.forEach(function(p){
+  var b = document.createElement("button");
+  b.className = "bg-preset"; b.style.background = p.css; b.dataset.bg = p.id;
+  b.title = p.label; b.setAttribute("aria-label", "Background: " + p.label);
+  b.setAttribute("aria-pressed", p.id === state.bg ? "true" : "false");
+  b.addEventListener("click", function(){
+    state.bg = p.id;
+    if (p.id !== "none" && state.padding === 0){
+      state.padding = Math.round(clamp(Math.min(state.base.width, state.base.height) * 0.09, 36, 140));
+      if (state.radius === 0) state.radius = 24;
+      state.shadow = true;
+      syncBeautifyControls();
+    }
+    syncBgButtons(); pushHistory(); render(); applyZoom();
+  });
+  bgPresetsEl.appendChild(b);
+});
+function syncBgButtons(){
+  Array.prototype.forEach.call(bgPresetsEl.children, function(b){
+    b.setAttribute("aria-pressed", b.dataset.bg === state.bg ? "true" : "false");
+  });
+}
+function syncBeautifyControls(){
+  $("padRange").value = state.padding; $("padVal").textContent = state.padding;
+  $("radiusRange").value = state.radius; $("radiusVal").textContent = state.radius;
+  $("shadowToggle").checked = state.shadow;
+}
+
+/* ---------------- base image & history ---------------- */
+function makeCanvas(w,h){ var c = document.createElement("canvas"); c.width = Math.max(1,Math.round(w)); c.height = Math.max(1,Math.round(h)); return c; }
+function cloneCanvas(src){ var c = makeCanvas(src.width, src.height); c.getContext("2d").drawImage(src,0,0); return c; }
+
+function assignBase(cnv){
+  state.base = cnv;
+  state.baseId = ++baseSeq;
+  baseVersions.set(state.baseId, cloneCanvas(cnv));
+  filteredCache.key = "";
+}
+function snapshot(){
+  return {
+    baseId: state.baseId, objects: clone(state.objects),
+    filters: clone(state.filters), bg: state.bg,
+    padding: state.padding, radius: state.radius, shadow: state.shadow, watermark: state.watermark,
+    ocrRegions: clone(state.ocrRegions), selectedRegionId: state.selectedRegionId
+  };
+}
+function pushHistory(){
+  if (!state.base) return;
+  var snap = snapshot();
+  var last = history[history.length-1];
+  if (last && JSON.stringify(last) === JSON.stringify(snap)) { updateUndoButtons(); return; }
+  history.push(snap);
+  if (history.length > 40) history.shift();
+  future = [];
+  updateUndoButtons();
+}
+function restore(snap){
+  var stored = baseVersions.get(snap.baseId);
+  if (stored){ state.base = cloneCanvas(stored); state.baseId = snap.baseId; filteredCache.key = ""; }
+  state.objects = clone(snap.objects);
+  state.filters = clone(snap.filters);
+  state.bg = snap.bg; state.padding = snap.padding; state.radius = snap.radius; state.shadow = snap.shadow;
+  state.watermark = snap.watermark !== false;
+  state.ocrRegions = clone(snap.ocrRegions || []);
+  state.selectedRegionId = snap.selectedRegionId || null;
+  ocrDraftRect = null;
+  state.selectedId = null; cropRect = null; $("cropBar").classList.remove("show");
+  syncAllControls(); render(); applyZoom(); updateUndoButtons();
+}
+function undo(){
+  if (history.length < 2) return;
+  future.push(history.pop());
+  restore(history[history.length-1]);
+}
+function redo(){
+  if (!future.length) return;
+  var snap = future.pop();
+  history.push(snap);
+  restore(snap);
+}
+function updateUndoButtons(){
+  $("btnUndo").disabled = history.length < 2;
+  $("btnRedo").disabled = !future.length;
+}
+function syncAllControls(){
+  document.querySelectorAll("[data-filter]").forEach(function(input){
+    input.value = state.filters[input.dataset.filter];
+    input.parentElement.querySelector("output").textContent = input.value;
+  });
+  syncBgButtons(); syncBeautifyControls();
+  $("watermarkToggle").checked = state.watermark;
+  updateOcrUI();
+}
+function selectedObj(){
+  for (var i=0;i<state.objects.length;i++) if (state.objects[i].id === state.selectedId) return state.objects[i];
+  return null;
+}
+
+/* ---------------- loading images ---------------- */
+function openEditorWith(cnv, name){
+  assignBase(cnv);
+  state.fileName = name || "screenshot";
+  state.objects = []; state.selectedId = null;
+  state.filters = {brightness:100,contrast:100,saturate:100,grayscale:0};
+  state.bg = "none"; state.padding = 0; state.radius = 0; state.shadow = false;
+  state.zoomScale = null; cropRect = null;
+  state.ocrRegions = []; state.selectedRegionId = null; ocrDraftRect = null;
+  var m = Math.min(cnv.width, cnv.height);
+  state.size = clamp(Math.round(m/130), 4, 22);
+  state.fontSize = clamp(Math.round(m/16), 22, 84);
+  $("sizeRange").value = state.size; $("sizeVal").textContent = state.size;
+  $("fontRange").value = state.fontSize; $("fontVal").textContent = state.fontSize;
+  $("emptyState").style.display = "none";
+  $("editor").classList.add("open");
+  $("btnDownloadHeader").disabled = false;
+  history = []; future = [];
+  syncAllControls(); setTool("ocredit");
+  pushHistory(); render(); applyZoom();
+  runOCR(true);
+  window.scrollTo(0,0);
+}
+function loadFile(file){
+  if (!file || file.type.indexOf("image/") !== 0){ toast("Ye image file nahi lagti — PNG ya JPG choose karein"); return; }
+  var url = URL.createObjectURL(file);
+  var img = new Image();
+  img.onload = function(){
+    URL.revokeObjectURL(url);
+    var maxDim = 6000;
+    var scale = Math.min(1, maxDim / Math.max(img.naturalWidth, img.naturalHeight));
+    var cnv = makeCanvas(img.naturalWidth*scale, img.naturalHeight*scale);
+    cnv.getContext("2d").drawImage(img, 0, 0, cnv.width, cnv.height);
+    var name = (file.name || "screenshot").replace(/\.[^.]+$/, "");
+    openEditorWith(cnv, name);
+    toast("Screenshot load ho gaya — ab edit karein");
+  };
+  img.onerror = function(){ URL.revokeObjectURL(url); toast("Image khul nahi saki, koi aur file try karein"); };
+  img.src = url;
+}
+
+function createSample(){
+  var W = 1080, H = 1350, cnv = makeCanvas(W,H), g = cnv.getContext("2d");
+  function rr(x,y,w,h,r){ g.beginPath(); g.moveTo(x+r,y); g.arcTo(x+w,y,x+w,y+h,r); g.arcTo(x+w,y+h,x,y+h,r); g.arcTo(x,y+h,x,y,r); g.arcTo(x,y,x+w,y,r); g.closePath(); }
+  g.fillStyle = "#e9eef7"; g.fillRect(0,0,W,H);
+  g.fillStyle = "#128c7e"; g.fillRect(0,0,W,150);
+  g.fillStyle = "#ffffff"; g.beginPath(); g.arc(85,75,42,0,7); g.fill();
+  g.fillStyle = "#128c7e"; g.font = "800 44px Archivo, sans-serif"; g.textAlign = "center"; g.fillText("A",85,92);
+  g.textAlign = "left"; g.fillStyle = "#fff"; g.font = "700 40px Archivo, sans-serif";
+  g.fillText("Sample Chat", 150, 70);
+  g.font = "500 30px Manrope, sans-serif"; g.globalAlpha = .85; g.fillText("online", 150, 112); g.globalAlpha = 1;
+  // payment card
+  g.fillStyle = "#ffffff"; rr(60,200,700,330,28); g.fill();
+  g.fillStyle = "#667085"; g.font = "700 28px Manrope, sans-serif"; g.fillText("PAYMENT RECEIVED", 100, 262);
+  g.fillStyle = "#121826"; g.font = "800 76px Archivo, sans-serif"; g.fillText("Rs 5,000", 100, 350);
+  g.fillStyle = "#667085"; g.font = "600 33px Manrope, sans-serif";
+  g.fillText("From: 03XX-XXXXXXX", 100, 420);
+  g.fillText("Till ID: 3467XXXXX", 100, 472);
+  // bubbles
+  function bubble(x,y,w,h,text,fill,ink){
+    g.fillStyle = fill; rr(x,y,w,h,26); g.fill();
+    g.fillStyle = ink; g.font = "600 36px Manrope, sans-serif";
+    var words = text.split(" "), line = "", ly = y + 58;
+    words.forEach(function(word){
+      if (g.measureText(line + word).width > w - 56){ g.fillText(line.trim(), x+28, ly); line = ""; ly += 48; }
+      line += word + " ";
+    });
+    g.fillText(line.trim(), x+28, ly);
+  }
+  bubble(60,590,640,150,"Assalam-o-Alaikum! Payment bhej di hai, screenshot check kar lein.","#ffffff","#121826");
+  bubble(380,790,640,150,"Wa-Alaikum-Salaam, mil gayi. Shukriya!","#d9fdd3","#121826");
+  bubble(60,990,700,150,"Order kab tak deliver ho jayega?","#ffffff","#121826");
+  // input bar
+  g.fillStyle = "#ffffff"; rr(40,1210,860,96,48); g.fill();
+  g.fillStyle = "#98a2b3"; g.font = "600 34px Manrope, sans-serif"; g.fillText("Message likhein…", 84, 1272);
+  g.fillStyle = "#128c7e"; g.beginPath(); g.arc(985,1258,52,0,7); g.fill();
+  g.fillStyle = "#fff"; g.font = "800 40px Archivo, sans-serif"; g.textAlign = "center"; g.fillText("➤",985,1274);
+  openEditorWith(cnv, "sample-screenshot");
+  toast("Sample ready — text pehchana ja raha hai, box par tap karke badlein");
+}
+
+/* ---------------- rendering ---------------- */
+function filteredBase(){
+  var key = state.baseId + "|" + JSON.stringify(state.filters);
+  if (filteredCache.key === key && filteredCache.canvas) return filteredCache.canvas;
+  var c = makeCanvas(state.base.width, state.base.height);
+  var g = c.getContext("2d");
+  var f = state.filters;
+  g.filter = "brightness(" + f.brightness + "%) contrast(" + f.contrast + "%) saturate(" + f.saturate + "%) grayscale(" + f.grayscale + "%)";
+  g.drawImage(state.base, 0, 0);
+  filteredCache = {key:key, canvas:c};
+  return c;
+}
+function bgFill(g, W, H){
+  var grad;
+  switch(state.bg){
+    case "dark": return "#141a2e";
+    case "light": return "#ffffff";
+    case "sunset": grad = g.createLinearGradient(0,0,W,H); grad.addColorStop(0,"#ff9966"); grad.addColorStop(1,"#ff5e8a"); return grad;
+    case "ocean": grad = g.createLinearGradient(0,0,W,H); grad.addColorStop(0,"#2193b0"); grad.addColorStop(1,"#6dd5ed"); return grad;
+    case "grape": grad = g.createLinearGradient(0,0,W,H); grad.addColorStop(0,"#5b5bd6"); grad.addColorStop(1,"#bf5af2"); return grad;
+    case "mint": grad = g.createLinearGradient(0,0,W,H); grad.addColorStop(0,"#11998e"); grad.addColorStop(1,"#a8e063"); return grad;
+    case "sand": grad = g.createLinearGradient(0,0,W,H); grad.addColorStop(0,"#f6d365"); grad.addColorStop(1,"#fda085"); return grad;
+    default: return null;
+  }
+}
+function normRect(o){
+  return {x:Math.min(o.x,o.x+o.w), y:Math.min(o.y,o.y+o.h), w:Math.abs(o.w), h:Math.abs(o.h)};
+}
+function roundRectPath(g,x,y,w,h,r){
+  r = clamp(r, 0, Math.min(w,h)/2);
+  g.beginPath();
+  g.moveTo(x+r,y); g.arcTo(x+w,y,x+w,y+h,r); g.arcTo(x+w,y+h,x,y+h,r);
+  g.arcTo(x,y+h,x,y,r); g.arcTo(x,y,x+w,y,r); g.closePath();
+}
+function drawObject(g, obj, filtered){
+  g.save();
+  g.lineCap = "round"; g.lineJoin = "round";
+  var r;
+  switch(obj.type){
+    case "pen": case "highlight":
+      if (obj.points.length < 2){ g.restore(); return; }
+      g.strokeStyle = obj.color;
+      g.lineWidth = obj.type === "highlight" ? obj.size*2.6 : obj.size;
+      if (obj.type === "highlight") g.globalAlpha = 0.42;
+      g.beginPath();
+      g.moveTo(obj.points[0].x, obj.points[0].y);
+      for (var i=1;i<obj.points.length;i++) g.lineTo(obj.points[i].x, obj.points[i].y);
+      g.stroke();
+      break;
+    case "line": case "arrow":
+      g.strokeStyle = obj.color; g.fillStyle = obj.color; g.lineWidth = obj.size;
+      g.beginPath(); g.moveTo(obj.x1,obj.y1); g.lineTo(obj.x2,obj.y2); g.stroke();
+      if (obj.type === "arrow"){
+        var ang = Math.atan2(obj.y2-obj.y1, obj.x2-obj.x1);
+        var head = Math.max(16, obj.size*3.6);
+        g.beginPath();
+        g.moveTo(obj.x2, obj.y2);
+        g.lineTo(obj.x2 - head*Math.cos(ang-0.42), obj.y2 - head*Math.sin(ang-0.42));
+        g.lineTo(obj.x2 - head*Math.cos(ang+0.42), obj.y2 - head*Math.sin(ang+0.42));
+        g.closePath(); g.fill();
+      }
+      break;
+    case "rect":
+      r = normRect(obj);
+      if (obj.fill){ g.globalAlpha = 0.28; g.fillStyle = obj.color; g.fillRect(r.x,r.y,r.w,r.h); g.globalAlpha = 1; }
+      g.strokeStyle = obj.color; g.lineWidth = obj.size; g.strokeRect(r.x,r.y,r.w,r.h);
+      break;
+    case "ellipse":
+      r = normRect(obj);
+      g.beginPath();
+      g.ellipse(r.x+r.w/2, r.y+r.h/2, Math.abs(r.w/2), Math.abs(r.h/2), 0, 0, Math.PI*2);
+      if (obj.fill){ g.globalAlpha = 0.28; g.fillStyle = obj.color; g.fill(); g.globalAlpha = 1; }
+      g.strokeStyle = obj.color; g.lineWidth = obj.size; g.stroke();
+      break;
+    case "text":
+      g.translate(obj.x, obj.y);
+      if (obj.angle) g.rotate(obj.angle * Math.PI/180);
+      g.font = "800 " + obj.fontSize + "px Archivo, Manrope, sans-serif";
+      g.textBaseline = "top"; g.textAlign = "left";
+      g.lineWidth = Math.max(2, obj.fontSize/9);
+      g.strokeStyle = "rgba(255,255,255,0.85)";
+      g.strokeText(obj.text, 0, 0);
+      g.fillStyle = obj.color;
+      g.fillText(obj.text, 0, 0);
+      break;
+    case "textedit":
+      r = normRect(obj);
+      var coverPad = clamp(obj.fontSize * 0.14, 2, 9);
+      g.fillStyle = obj.bg || "#ffffff";
+      g.fillRect(r.x - coverPad, r.y - coverPad * 0.7, r.w + coverPad * 2, r.h + coverPad * 1.4);
+      if (obj.text){
+        var fs = obj.fontSize;
+        g.font = "600 " + fs + "px Manrope, Archivo, sans-serif";
+        var tw = g.measureText(obj.text).width;
+        if (tw > r.w && tw > 0){
+          fs = Math.max(6, fs * r.w / tw);
+          g.font = "600 " + fs + "px Manrope, Archivo, sans-serif";
+        }
+        g.fillStyle = obj.color || "#111111";
+        g.textAlign = "left"; g.textBaseline = "middle";
+        g.fillText(obj.text, r.x, r.y + r.h / 2 + fs * 0.04);
+      }
+      break;
+    case "blur":
+      r = normRect(obj);
+      if (r.w < 2 || r.h < 2) break;
+      g.beginPath(); g.rect(r.x, r.y, r.w, r.h); g.clip();
+      g.filter = "blur(" + Math.max(6, obj.size*2.2) + "px)";
+      g.drawImage(filtered, 0, 0);
+      g.filter = "none";
+      break;
+    case "pixelate":
+      r = normRect(obj);
+      if (r.w < 4 || r.h < 4) break;
+      var block = clamp(obj.size*1.6, 8, 64);
+      var sw = Math.max(1, Math.round(r.w/block)), sh = Math.max(1, Math.round(r.h/block));
+      var tmp = makeCanvas(sw, sh);
+      tmp.getContext("2d").drawImage(filtered, r.x, r.y, r.w, r.h, 0, 0, sw, sh);
+      g.imageSmoothingEnabled = false;
+      g.drawImage(tmp, 0, 0, sw, sh, r.x, r.y, r.w, r.h);
+      g.imageSmoothingEnabled = true;
+      break;
+  }
+  g.restore();
+}
+function drawWatermark(g, bw, bh){
+  var label = "Asim Digital Hub  \u00B7  WhatsApp 0340 8426817";
+  var fs = clamp(Math.min(bw, bh) * 0.032, 11, 36);
+  var tw, pillW, pillH;
+  g.save();
+  for (var i = 0; i < 8; i++){
+    g.font = "800 " + fs + "px Archivo, Manrope, sans-serif";
+    tw = g.measureText(label).width;
+    pillW = fs * 1.35 + tw + fs * 0.85;
+    if (pillW <= bw * 0.96 || fs <= 7) break;
+    fs = Math.max(7, fs * (bw * 0.96) / pillW);
+  }
+  pillH = fs * 1.9;
+  var margin = clamp(fs * 0.65, 6, 28);
+  var x = Math.max(4, bw - pillW - margin);
+  var y = Math.max(4, bh - pillH - margin);
+  g.fillStyle = "rgba(10,16,32,0.78)";
+  roundRectPath(g, x, y, pillW, pillH, pillH / 2);
+  g.fill();
+  g.fillStyle = "#25d366";
+  g.beginPath();
+  g.arc(x + fs * 0.72, y + pillH / 2, fs * 0.3, 0, Math.PI * 2);
+  g.fill();
+  g.fillStyle = "#ffffff";
+  g.textAlign = "left";
+  g.textBaseline = "middle";
+  g.fillText(label, x + fs * 1.35, y + pillH / 2 + fs * 0.04);
+  g.restore();
+}
+function outputSize(){
+  return {w: state.base.width + state.padding*2, h: state.base.height + state.padding*2};
+}
+function renderTo(g, cnv, forExport){
+  var size = outputSize();
+  if (cnv.width !== size.w) cnv.width = size.w;
+  if (cnv.height !== size.h) cnv.height = size.h;
+  g.clearRect(0,0,size.w,size.h);
+  var fill = bgFill(g, size.w, size.h);
+  if (fill){ g.fillStyle = fill; g.fillRect(0,0,size.w,size.h); }
+  var pad = state.padding, bw = state.base.width, bh = state.base.height;
+  var filtered = filteredBase();
+  g.save();
+  if (state.shadow && pad > 0){
+    g.shadowColor = "rgba(8,12,28,0.42)";
+    g.shadowBlur = Math.min(70, pad*0.75);
+    g.shadowOffsetY = Math.min(26, pad*0.3);
+    g.fillStyle = "#000";
+    roundRectPath(g, pad, pad, bw, bh, state.radius); g.fill();
+    g.shadowColor = "transparent"; g.shadowBlur = 0; g.shadowOffsetY = 0;
+  }
+  roundRectPath(g, pad, pad, bw, bh, state.radius);
+  g.clip();
+  g.translate(pad, pad);
+  g.drawImage(filtered, 0, 0);
+  state.objects.forEach(function(o){ drawObject(g, o, filtered); });
+  if (draft) drawObject(g, draft, filtered);
+  if (state.watermark) drawWatermark(g, bw, bh);
+  g.restore();
+
+  if (!forExport){
+    g.save();
+    g.translate(pad, pad);
+    var sel = selectedObj();
+    if (sel && state.tool === "select"){
+      var b = bbox(sel);
+      g.strokeStyle = "#5b5bd6"; g.lineWidth = 2/Math.max(displayScale(),0.05);
+      g.setLineDash([8/Math.max(displayScale(),0.05), 6/Math.max(displayScale(),0.05)]);
+      g.strokeRect(b.x, b.y, b.w, b.h);
+      g.setLineDash([]);
+      var hs = 13/Math.max(displayScale(),0.05);
+      g.fillStyle = "#5b5bd6";
+      g.fillRect(b.x+b.w-hs/2, b.y+b.h-hs/2, hs, hs);
+      g.strokeStyle = "#fff"; g.lineWidth = 2/Math.max(displayScale(),0.05);
+      g.strokeRect(b.x+b.w-hs/2, b.y+b.h-hs/2, hs, hs);
+    }
+    if (cropRect && cropRect.w > 2 && cropRect.h > 2){
+      g.fillStyle = "rgba(8,12,28,0.55)";
+      g.beginPath();
+      g.rect(0,0,bw,bh);
+      g.rect(cropRect.x, cropRect.y, cropRect.w, cropRect.h);
+      g.fill("evenodd");
+      g.strokeStyle = "#ffffff"; g.lineWidth = 2.5/Math.max(displayScale(),0.05);
+      g.setLineDash([10/Math.max(displayScale(),0.05), 7/Math.max(displayScale(),0.05)]);
+      g.strokeRect(cropRect.x, cropRect.y, cropRect.w, cropRect.h);
+    }
+    if (state.tool === "ocredit"){
+      var ds = Math.max(displayScale(), 0.05);
+      state.ocrRegions.forEach(function(region){
+        var isSel = region.id === state.selectedRegionId;
+        g.fillStyle = isSel ? "rgba(255,90,71,0.16)" : "rgba(0,158,134,0.13)";
+        g.fillRect(region.x, region.y, region.w, region.h);
+        g.strokeStyle = isSel ? "#ff5a47" : "#009e86";
+        g.lineWidth = (isSel ? 3 : 2) / ds;
+        g.setLineDash(isSel ? [] : [7 / ds, 5 / ds]);
+        g.strokeRect(region.x, region.y, region.w, region.h);
+        g.setLineDash([]);
+      });
+      if (ocrDraftRect && ocrDraftRect.w > 2 && ocrDraftRect.h > 2){
+        g.fillStyle = "rgba(255,90,71,0.14)";
+        g.fillRect(ocrDraftRect.x, ocrDraftRect.y, ocrDraftRect.w, ocrDraftRect.h);
+        g.strokeStyle = "#ff5a47"; g.lineWidth = 2.5 / ds;
+        g.strokeRect(ocrDraftRect.x, ocrDraftRect.y, ocrDraftRect.w, ocrDraftRect.h);
+      }
+    }
+    g.restore();
+  }
+}
+function render(){
+  if (!state.base) return;
+  renderTo(ctx, canvas, false);
+  $("imgInfo").textContent = state.fileName + "  ·  " + state.base.width + " × " + state.base.height + " px" +
+    (state.objects.length ? "  ·  " + state.objects.length + " edits" : "");
+}
+function displayScale(){
+  var rect = canvas.getBoundingClientRect();
+  return rect.width ? rect.width / canvas.width : 1;
+}
+function applyZoom(){
+  if (!state.base) return;
+  var wrap = $("stageWrap");
+  var availW = Math.max(120, wrap.clientWidth - 44);
+  var availH = Math.max(160, wrap.clientHeight - 44);
+  lastFitScale = Math.min(availW/canvas.width, availH/canvas.height, 2.5);
+  var scale = state.zoomScale === null ? lastFitScale : state.zoomScale;
+  canvas.style.width = Math.round(canvas.width*scale) + "px";
+  canvas.style.height = Math.round(canvas.height*scale) + "px";
+  $("zoomLabel").textContent = state.zoomScale === null ? "Fit" : Math.round(scale*100) + "%";
+  render();
+}
+
+/* ---------------- geometry / hit testing ---------------- */
+function bbox(o){
+  var xs, ys, r;
+  switch(o.type){
+    case "pen": case "highlight":
+      xs = o.points.map(function(p){return p.x;}); ys = o.points.map(function(p){return p.y;});
+      var pad = o.size;
+      return {x:Math.min.apply(null,xs)-pad, y:Math.min.apply(null,ys)-pad,
+              w:Math.max.apply(null,xs)-Math.min.apply(null,xs)+pad*2,
+              h:Math.max.apply(null,ys)-Math.min.apply(null,ys)+pad*2};
+    case "line": case "arrow":
+      return {x:Math.min(o.x1,o.x2)-o.size, y:Math.min(o.y1,o.y2)-o.size,
+              w:Math.abs(o.x2-o.x1)+o.size*2, h:Math.abs(o.y2-o.y1)+o.size*2};
+    case "text":
+      measureCtx.font = "800 " + o.fontSize + "px Archivo, Manrope, sans-serif";
+      var tw = measureCtx.measureText(o.text).width, th = o.fontSize*1.25;
+      if (o.angle && ((o.angle % 180) + 180) % 180 === 90) return {x:o.x-th, y:o.y, w:th, h:tw};
+      return {x:o.x, y:o.y, w:tw, h:th};
+    default:
+      r = normRect(o); return r;
+  }
+}
+function segDist(p, a, b){
+  var dx = b.x-a.x, dy = b.y-a.y;
+  var len2 = dx*dx + dy*dy;
+  var t = len2 ? clamp(((p.x-a.x)*dx + (p.y-a.y)*dy)/len2, 0, 1) : 0;
+  var cx = a.x + t*dx, cy = a.y + t*dy;
+  return Math.hypot(p.x-cx, p.y-cy);
+}
+function hitTest(o, p){
+  var tol = 12/Math.max(displayScale(),0.05);
+  var i, r;
+  switch(o.type){
+    case "pen": case "highlight":
+      for (i=1;i<o.points.length;i++)
+        if (segDist(p, o.points[i-1], o.points[i]) <= Math.max(tol, o.size)) return true;
+      return false;
+    case "line": case "arrow":
+      return segDist(p, {x:o.x1,y:o.y1}, {x:o.x2,y:o.y2}) <= Math.max(tol, o.size);
+    case "ellipse":
+      r = normRect(o);
+      var nx = (p.x-(r.x+r.w/2))/(r.w/2+tol), ny = (p.y-(r.y+r.h/2))/(r.h/2+tol);
+      return nx*nx + ny*ny <= 1;
+    default:
+      r = bbox(o);
+      return p.x >= r.x-tol && p.x <= r.x+r.w+tol && p.y >= r.y-tol && p.y <= r.y+r.h+tol;
+  }
+}
+function topmostAt(p){
+  for (var i=state.objects.length-1;i>=0;i--)
+    if (hitTest(state.objects[i], p)) return state.objects[i];
+  return null;
+}
+function moveObj(o, dx, dy){
+  if (o.points) o.points.forEach(function(p){ p.x += dx; p.y += dy; });
+  if (o.x1 !== undefined){ o.x1 += dx; o.x2 += dx; o.y1 += dy; o.y2 += dy; }
+  if (o.x !== undefined){ o.x += dx; o.y += dy; }
+}
+function scaleObj(o, origin, fx, fy){
+  function sp(p){ return {x:origin.x + (p.x-origin.x)*fx, y:origin.y + (p.y-origin.y)*fy}; }
+  if (o.points) o.points = o.points.map(sp);
+  if (o.x1 !== undefined){
+    var a = sp({x:o.x1,y:o.y1}), b = sp({x:o.x2,y:o.y2});
+    o.x1=a.x; o.y1=a.y; o.x2=b.x; o.y2=b.y;
+  }
+  if (o.type === "text"){
+    var t = sp({x:o.x,y:o.y}); o.x=t.x; o.y=t.y;
+    o.fontSize = clamp(o.fontSize*Math.max(fx,fy), 8, 400);
+  } else if (o.x !== undefined){
+    var n = sp({x:o.x,y:o.y}); o.x=n.x; o.y=n.y; o.w*=fx; o.h*=fy;
+    if (o.type === "textedit") o.fontSize = clamp(o.fontSize * Math.max(fx, fy), 6, 400);
+  }
+}
+
+/* ---------------- pointer interaction ---------------- */
+function pointerPos(e){
+  var rect = canvas.getBoundingClientRect();
+  return {
+    x:(e.clientX-rect.left) * canvas.width/rect.width - state.padding,
+    y:(e.clientY-rect.top) * canvas.height/rect.height - state.padding
+  };
+}
+function insideBase(p){
+  return p.x >= -4 && p.y >= -4 && p.x <= state.base.width+4 && p.y <= state.base.height+4;
+}
+function clampToBase(p){
+  return {x:clamp(p.x,0,state.base.width), y:clamp(p.y,0,state.base.height)};
+}
+function eraseAt(p){
+  var before = state.objects.length;
+  state.objects = state.objects.filter(function(o){ return !hitTest(o,p); });
+  if (state.objects.length !== before){
+    if (drag) drag.changed = true;
+    if (selectedObj() === null) state.selectedId = null;
+    render();
+  }
+}
+
+canvas.addEventListener("pointerdown", function(e){
+  if (!state.base) return;
+  e.preventDefault();
+  canvas.setPointerCapture(e.pointerId);
+  var p = pointerPos(e);
+  var tool = state.tool;
+
+  if (tool === "select"){
+    var sel = selectedObj();
+    if (sel){
+      var b = bbox(sel);
+      var tol = 18/Math.max(displayScale(),0.05);
+      if (Math.abs(p.x-(b.x+b.w)) <= tol && Math.abs(p.y-(b.y+b.h)) <= tol){
+        drag = {type:"resize", id:sel.id, orig:clone(sel), box:b, start:p};
+        return;
+      }
+    }
+    var hit = topmostAt(p);
+    state.selectedId = hit ? hit.id : null;
+    if (hit){
+      drag = {type:"move", id:hit.id, orig:clone(hit), start:p, changed:false};
+      syncPropsFromSelected(hit);
+    }
+    render();
+    return;
+  }
+  if (tool === "ocredit"){
+    if (!insideBase(p)) return;
+    p = clampToBase(p);
+    var tol = 8 / Math.max(displayScale(), 0.05);
+    var hitRegion = null;
+    state.ocrRegions.forEach(function(region){
+      if (p.x >= region.x - tol && p.x <= region.x + region.w + tol &&
+          p.y >= region.y - tol && p.y <= region.y + region.h + tol){
+        if (!hitRegion || region.w * region.h < hitRegion.w * hitRegion.h) hitRegion = region;
+      }
+    });
+    drag = {type:"ocr", start:p, hitId:hitRegion ? hitRegion.id : null, moved:false};
+    ocrDraftRect = null;
+    return;
+  }
+  if (!insideBase(p)) return;
+  p = clampToBase(p);
+
+  if (tool === "text"){
+    var text = $("textInput").value.trim() || "Text";
+    var obj = {id:uid++, type:"text", x:p.x, y:p.y, text:text, color:state.color, fontSize:state.fontSize, angle:0};
+    state.objects.push(obj);
+    state.selectedId = obj.id;
+    pushHistory(); render();
+    toast("Text lag gaya — Select tool se move karein");
+    return;
+  }
+  if (tool === "eraser"){
+    drag = {type:"erase", changed:false};
+    eraseAt(p);
+    return;
+  }
+  if (tool === "crop"){
+    drag = {type:"crop", start:p};
+    cropRect = {x:p.x, y:p.y, w:0, h:0};
+    $("cropBar").classList.remove("show");
+    render();
+    return;
+  }
+  // drawing tools
+  drag = {type:"draw", start:p};
+  if (tool === "pen" || tool === "highlight"){
+    draft = {id:uid, type:tool, points:[p], color:state.color, size:state.size};
+  } else if (tool === "line" || tool === "arrow"){
+    draft = {id:uid, type:tool, x1:p.x, y1:p.y, x2:p.x, y2:p.y, color:state.color, size:state.size};
+  } else {
+    draft = {id:uid, type:tool, x:p.x, y:p.y, w:0, h:0, color:state.color, size:state.size, fill:state.fill};
+  }
+  render();
+});
+
+canvas.addEventListener("pointermove", function(e){
+  if (!drag || !state.base) return;
+  var p = clampToBase(pointerPos(e));
+  var idx, obj;
+  if (drag.type === "draw" && draft){
+    if (draft.points){
+      var last = draft.points[draft.points.length-1];
+      if (Math.hypot(p.x-last.x, p.y-last.y) > 1.5) draft.points.push(p);
+    } else if (draft.x1 !== undefined){
+      draft.x2 = p.x; draft.y2 = p.y;
+      if (e.shiftKey){ // snap to 45°
+        var dx = draft.x2-draft.x1, dy = draft.y2-draft.y1;
+        var len = Math.hypot(dx,dy), ang = Math.round(Math.atan2(dy,dx)/(Math.PI/4))*(Math.PI/4);
+        draft.x2 = draft.x1 + len*Math.cos(ang);
+        draft.y2 = draft.y1 + len*Math.sin(ang);
+      }
+    } else {
+      draft.w = p.x - draft.x; draft.h = p.y - draft.y;
+      if (e.shiftKey && (draft.type === "rect" || draft.type === "ellipse")){
+        var s = Math.max(Math.abs(draft.w), Math.abs(draft.h));
+        draft.w = s*Math.sign(draft.w||1); draft.h = s*Math.sign(draft.h||1);
+      }
+    }
+    render();
+  } else if (drag.type === "ocr"){
+    if (Math.hypot(p.x - drag.start.x, p.y - drag.start.y) > 12 / Math.max(displayScale(), 0.05)){
+      drag.moved = true;
+      ocrDraftRect = normRect({x:drag.start.x, y:drag.start.y, w:p.x - drag.start.x, h:p.y - drag.start.y});
+    }
+    render();
+  } else if (drag.type === "crop"){
+    cropRect = normRect({x:drag.start.x, y:drag.start.y, w:p.x-drag.start.x, h:p.y-drag.start.y});
+    render();
+  } else if (drag.type === "erase"){
+    eraseAt(p);
+  } else if (drag.type === "move"){
+    idx = state.objects.findIndex(function(o){ return o.id === drag.id; });
+    if (idx < 0) return;
+    obj = clone(drag.orig);
+    moveObj(obj, p.x-drag.start.x, p.y-drag.start.y);
+    state.objects[idx] = obj;
+    drag.changed = true;
+    render();
+  } else if (drag.type === "resize"){
+    idx = state.objects.findIndex(function(o){ return o.id === drag.id; });
+    if (idx < 0) return;
+    obj = clone(drag.orig);
+    var fx = drag.box.w > 4 ? clamp((p.x-drag.box.x)/drag.box.w, 0.08, 12) : 1;
+    var fy = drag.box.h > 4 ? clamp((p.y-drag.box.y)/drag.box.h, 0.08, 12) : 1;
+    scaleObj(obj, {x:drag.box.x, y:drag.box.y}, fx, fy);
+    state.objects[idx] = obj;
+    drag.changed = true;
+    render();
+  }
+});
+
+function endPointer(){
+  if (!drag) return;
+  if (drag.type === "draw" && draft){
+    var ok = false;
+    if (draft.points) ok = draft.points.length > 1;
+    else if (draft.x1 !== undefined) ok = Math.hypot(draft.x2-draft.x1, draft.y2-draft.y1) > 5;
+    else { var r = normRect(draft); ok = r.w > 6 && r.h > 6; if (ok){ draft.x=r.x; draft.y=r.y; draft.w=r.w; draft.h=r.h; } }
+    if (ok){
+      draft.id = uid++;
+      state.objects.push(draft);
+      state.selectedId = draft.id;
+      pushHistory();
+    }
+    draft = null;
+  } else if (drag.type === "ocr"){
+    if (drag.moved && ocrDraftRect && ocrDraftRect.w > 14 && ocrDraftRect.h > 10){
+      var manual = {id:uid++, x:ocrDraftRect.x, y:ocrDraftRect.y, w:ocrDraftRect.w, h:ocrDraftRect.h,
+                    text:"", confidence:100, manual:true};
+      state.ocrRegions.push(manual);
+      rememberOcrRegions();
+      selectRegion(manual);
+      toast("Box ban gaya — ab naya text likh kar 'Text Badlein' dabayein");
+    } else if (drag.hitId !== null){
+      var region = null;
+      state.ocrRegions.forEach(function(rg){ if (rg.id === drag.hitId) region = rg; });
+      if (region) selectRegion(region);
+    } else {
+      state.selectedRegionId = null;
+      updateOcrUI();
+    }
+    ocrDraftRect = null;
+  } else if (drag.type === "crop"){
+    if (cropRect && cropRect.w > 24 && cropRect.h > 24){
+      $("cropBar").classList.add("show");
+    } else {
+      cropRect = null;
+    }
+  } else if ((drag.type === "move" || drag.type === "resize" || drag.type === "erase") && drag.changed){
+    pushHistory();
+  }
+  drag = null;
+  render();
+}
+canvas.addEventListener("pointerup", endPointer);
+canvas.addEventListener("pointercancel", endPointer);
+
+function syncPropsFromSelected(o){
+  if (o.color) setColor(o.color, false);
+  if (o.size){ state.size = o.size; $("sizeRange").value = clamp(o.size,2,48); $("sizeVal").textContent = Math.round(o.size); }
+  if (o.type === "text" || o.type === "textedit"){
+    $("textInput").value = o.text;
+    if (o.type === "textedit"){
+      $("ocrTextInput").value = o.text;
+      if (o.regionId) state.selectedRegionId = o.regionId;
+      updateOcrUI();
+    }
+    state.fontSize = o.fontSize;
+    $("fontRange").value = clamp(o.fontSize,14,120); $("fontVal").textContent = Math.round(o.fontSize);
+  }
+  if (o.fill !== undefined){ state.fill = !!o.fill; $("fillToggle").checked = state.fill; }
+}
+
+/* ---------------- crop / rotate / flip ---------------- */
+function applyCrop(){
+  if (!cropRect) return;
+  var r = {
+    x:Math.round(clamp(cropRect.x,0,state.base.width-1)),
+    y:Math.round(clamp(cropRect.y,0,state.base.height-1))
+  };
+  r.w = Math.round(clamp(cropRect.w, 8, state.base.width-r.x));
+  r.h = Math.round(clamp(cropRect.h, 8, state.base.height-r.y));
+  var cnv = makeCanvas(r.w, r.h);
+  cnv.getContext("2d").drawImage(state.base, r.x, r.y, r.w, r.h, 0, 0, r.w, r.h);
+  state.objects.forEach(function(o){ moveObj(o, -r.x, -r.y); });
+  assignBase(cnv);
+  clearOcrRegions("Crop ke baad text dobara pehchanna hoga — 'Text Dobara Pehchanein (OCR)' dabayein.");
+  cropRect = null; $("cropBar").classList.remove("show");
+  state.zoomScale = null;
+  pushHistory(); setTool("select"); render(); applyZoom();
+  toast("Crop ho gaya — " + r.w + " × " + r.h + " px");
+}
+$("btnCropApply").addEventListener("click", applyCrop);
+$("btnCropCancel").addEventListener("click", function(){
+  cropRect = null; $("cropBar").classList.remove("show"); render();
+});
+
+function transformObject(o, mode, W, H){
+  function tp(p){
+    if (mode === "rotate") return {x:H-p.y, y:p.x};
+    if (mode === "flipH") return {x:W-p.x, y:p.y};
+    return {x:p.x, y:H-p.y};
+  }
+  if (o.points) o.points = o.points.map(tp);
+  if (o.x1 !== undefined){
+    var a = tp({x:o.x1,y:o.y1}), b = tp({x:o.x2,y:o.y2});
+    o.x1=a.x; o.y1=a.y; o.x2=b.x; o.y2=b.y;
+  }
+  if (o.type === "text"){
+    var bb = bbox(o);
+    if (mode === "rotate"){
+      var t = tp({x:o.x, y:o.y});
+      o.x = t.x; o.y = t.y;
+      o.angle = ((o.angle||0) + 90) % 360;
+    } else if (mode === "flipH"){
+      o.x = W - (bb.x + bb.w);
+    } else {
+      o.y = H - (bb.y + bb.h);
+    }
+  } else if (o.x !== undefined){
+    var c1 = tp({x:o.x, y:o.y}), c2 = tp({x:o.x+o.w, y:o.y+o.h});
+    o.x = Math.min(c1.x,c2.x); o.y = Math.min(c1.y,c2.y);
+    o.w = Math.abs(c2.x-c1.x); o.h = Math.abs(c2.y-c1.y);
+  }
+}
+function baseTransform(mode){
+  if (!state.base) return;
+  var W = state.base.width, H = state.base.height;
+  var cnv = mode === "rotate" ? makeCanvas(H,W) : makeCanvas(W,H);
+  var g = cnv.getContext("2d");
+  if (mode === "rotate"){ g.translate(H,0); g.rotate(Math.PI/2); }
+  else if (mode === "flipH"){ g.translate(W,0); g.scale(-1,1); }
+  else { g.translate(0,H); g.scale(1,-1); }
+  g.drawImage(state.base, 0, 0);
+  state.objects.forEach(function(o){ transformObject(o, mode, W, H); });
+  assignBase(cnv);
+  clearOcrRegions("Image ghum gayi hai — text dobara pehchanne ke liye OCR chalayein.");
+  state.zoomScale = null;
+  pushHistory(); render(); applyZoom();
+}
+$("btnRotate").addEventListener("click", function(){ baseTransform("rotate"); });
+$("btnFlipH").addEventListener("click", function(){ baseTransform("flipH"); });
+$("btnFlipV").addEventListener("click", function(){ baseTransform("flipV"); });
+
+/* ---------------- properties wiring ---------------- */
+document.addEventListener("input", function(e){
+  if (e.target.id === "colorInput") setColor(e.target.value, false);
+});
+document.addEventListener("change", function(e){
+  if (e.target.id === "colorInput") setColor(e.target.value, true);
+});
+
+$("sizeRange").addEventListener("input", function(){
+  state.size = +this.value; $("sizeVal").textContent = this.value;
+  var sel = selectedObj();
+  if (sel && sel.size !== undefined){ sel.size = state.size; render(); }
+});
+$("sizeRange").addEventListener("change", function(){ if (selectedObj()) pushHistory(); });
+
+$("fontRange").addEventListener("input", function(){
+  state.fontSize = +this.value; $("fontVal").textContent = this.value;
+  var sel = selectedObj();
+  if (sel && (sel.type === "text" || sel.type === "textedit")){ sel.fontSize = state.fontSize; render(); }
+});
+$("fontRange").addEventListener("change", function(){
+  var sel = selectedObj();
+  if (sel && (sel.type === "text" || sel.type === "textedit")) pushHistory();
+});
+
+$("textInput").addEventListener("input", function(){
+  var sel = selectedObj();
+  if (sel && sel.type === "text" && this.value.trim()){
+    sel.text = this.value.trim(); render();
+  } else if (sel && sel.type === "textedit"){
+    sel.text = this.value; $("ocrTextInput").value = this.value; render();
+  }
+});
+$("textInput").addEventListener("change", function(){
+  var sel = selectedObj();
+  if (sel && (sel.type === "text" || sel.type === "textedit")) pushHistory();
+});
+
+$("fillToggle").addEventListener("change", function(){
+  state.fill = this.checked;
+  var sel = selectedObj();
+  if (sel && sel.fill !== undefined){ sel.fill = state.fill; pushHistory(); render(); }
+});
+
+document.querySelectorAll("[data-filter]").forEach(function(input){
+  input.addEventListener("input", function(){
+    state.filters[input.dataset.filter] = +input.value;
+    input.parentElement.querySelector("output").textContent = input.value;
+    render();
+  });
+  input.addEventListener("change", pushHistory);
+});
+$("btnResetFilters").addEventListener("click", function(){
+  state.filters = {brightness:100,contrast:100,saturate:100,grayscale:0};
+  syncAllControls(); pushHistory(); render();
+});
+
+$("padRange").addEventListener("input", function(){
+  state.padding = +this.value; $("padVal").textContent = this.value;
+  render(); applyZoom();
+});
+$("padRange").addEventListener("change", pushHistory);
+$("radiusRange").addEventListener("input", function(){
+  state.radius = +this.value; $("radiusVal").textContent = this.value; render();
+});
+$("radiusRange").addEventListener("change", pushHistory);
+$("shadowToggle").addEventListener("change", function(){
+  state.shadow = this.checked; pushHistory(); render();
+});
+$("watermarkToggle").addEventListener("change", function(){
+  state.watermark = this.checked; pushHistory(); render();
+  toast(state.watermark ? "Asim Digital Hub watermark lag gaya" : "Watermark hat gaya");
+});
+
+$("btnDeleteObj").addEventListener("click", deleteSelected);
+function deleteSelected(){
+  var sel = selectedObj();
+  if (!sel){ toast("Pehle Select tool se koi cheez choose karein"); return; }
+  state.objects = state.objects.filter(function(o){ return o.id !== sel.id; });
+  state.selectedId = null;
+  pushHistory(); render();
+  toast("Delete ho gaya — Undo se wapas aa sakta hai");
+}
+$("btnClear").addEventListener("click", function(){
+  if (!state.objects.length){ toast("Drawing pehle se saaf hai"); return; }
+  state.objects = []; state.selectedId = null;
+  pushHistory(); render();
+  toast("Saari drawing saaf — Undo se wapas aa sakti hai");
+});
+
+/* ---------------- zoom ---------------- */
+$("btnZoomIn").addEventListener("click", function(){
+  var cur = state.zoomScale === null ? lastFitScale : state.zoomScale;
+  state.zoomScale = clamp(cur*1.3, 0.05, 6); applyZoom();
+});
+$("btnZoomOut").addEventListener("click", function(){
+  var cur = state.zoomScale === null ? lastFitScale : state.zoomScale;
+  state.zoomScale = clamp(cur/1.3, 0.05, 6); applyZoom();
+});
+$("btnZoomFit").addEventListener("click", function(){ state.zoomScale = null; applyZoom(); });
+window.addEventListener("resize", function(){ if (state.base && state.zoomScale === null) applyZoom(); });
+
+/* ---------------- upload / paste / drop ---------------- */
+var fileInput = $("fileInput");
+function pickFile(){ fileInput.value = ""; fileInput.click(); }
+$("btnUploadHeader").addEventListener("click", pickFile);
+$("btnUploadEmpty").addEventListener("click", pickFile);
+$("btnNewImage").addEventListener("click", pickFile);
+$("btnSample").addEventListener("click", createSample);
+fileInput.addEventListener("change", function(){
+  if (fileInput.files && fileInput.files[0]) loadFile(fileInput.files[0]);
+});
+document.addEventListener("paste", function(e){
+  var items = (e.clipboardData || {}).items || [];
+  for (var i=0;i<items.length;i++){
+    if (items[i].type.indexOf("image/") === 0){
+      loadFile(items[i].getAsFile());
+      e.preventDefault();
+      return;
+    }
+  }
+});
+["dragenter","dragover"].forEach(function(ev){
+  document.addEventListener(ev, function(e){
+    e.preventDefault();
+    $("dropCard").classList.add("dragging");
+    $("stageWrap").classList.add("dragging");
+  });
+});
+["dragleave","drop"].forEach(function(ev){
+  document.addEventListener(ev, function(e){
+    e.preventDefault();
+    $("dropCard").classList.remove("dragging");
+    $("stageWrap").classList.remove("dragging");
+  });
+});
+document.addEventListener("drop", function(e){
+  var files = (e.dataTransfer || {}).files || [];
+  if (files.length) loadFile(files[0]);
+});
+
+
+/* ---------------- OCR text editing ---------------- */
+function selectedRegion(){
+  for (var i = 0; i < state.ocrRegions.length; i++)
+    if (state.ocrRegions[i].id === state.selectedRegionId) return state.ocrRegions[i];
+  return null;
+}
+function textEditForRegion(regionId){
+  for (var i = 0; i < state.objects.length; i++)
+    if (state.objects[i].type === "textedit" && state.objects[i].regionId === regionId)
+      return state.objects[i];
+  return null;
+}
+function rememberOcrRegions(){
+  if (history.length){
+    history[history.length - 1].ocrRegions = clone(state.ocrRegions);
+    history[history.length - 1].selectedRegionId = state.selectedRegionId;
+  }
+}
+function clearOcrRegions(message){
+  state.ocrRegions = []; state.selectedRegionId = null; ocrDraftRect = null;
+  updateOcrUI(message);
+}
+function updateOcrUI(message){
+  var status = $("ocrStatus");
+  if (!status) return;
+  var region = selectedRegion();
+  var existing = region ? textEditForRegion(region.id) : null;
+  var sel = selectedObj();
+  if (!existing && sel && sel.type === "textedit") existing = sel;
+  $("btnOcrApply").disabled = !region && !existing;
+  $("btnOcrRevert").disabled = !existing;
+  $("btnOcr").disabled = ocrRunning || !state.base;
+  if (message){ status.textContent = message; return; }
+  if (ocrRunning) return;
+  if (region){
+    status.textContent = region.manual
+      ? "Apna banaya hua box selected hai — naya text likh kar 'Text Badlein' dabayein."
+      : "Selected text: \u201C" + region.text + "\u201D — naya text likh kar 'Text Badlein' dabayein.";
+  } else if (state.ocrRegions.length){
+    status.textContent = state.ocrRegions.length + " text hisse pehchane gaye hain. Edit Text tool se kisi box par tap karein.";
+  } else if (state.base){
+    status.textContent = "Abhi koi text nahi pehchana gaya. OCR chalayein, ya Edit Text tool se text ke gird drag karke box banayein.";
+  } else {
+    status.textContent = "Screenshot load karein — text khud pehchana jayega.";
+  }
+}
+function selectRegion(region){
+  state.selectedRegionId = region.id;
+  var existing = textEditForRegion(region.id);
+  $("ocrTextInput").value = existing ? existing.text : (region.text || "");
+  if (existing) state.selectedId = existing.id;
+  updateOcrUI();
+  render();
+  if (window.innerWidth <= 900){
+    $("ocrTextInput").scrollIntoView({behavior:"smooth", block:"center"});
+  }
+}
+function rgbHex(r, g, b){
+  function h(v){ v = clamp(Math.round(v), 0, 255).toString(16); return v.length < 2 ? "0" + v : v; }
+  return "#" + h(r) + h(g) + h(b);
+}
+function estimateFontSize(region){
+  // OCR box is the tight ink box, so its height depends on which letters
+  // the original text contains (caps, ascenders, descenders, x-height).
+  var text = region.text || "";
+  if (!text) return clamp(region.h * 0.82, 9, 220);
+  var hasAsc = /[bdfhkltA-Z0-9]/.test(text);
+  var hasDesc = /[gjpqy]/.test(text);
+  var hasComma = /[,;]/.test(text);
+  var ratio;
+  if (hasAsc && hasDesc) ratio = 0.94;
+  else if (hasAsc && hasComma) ratio = 0.89;
+  else if (hasAsc || hasDesc) ratio = 0.74;
+  else ratio = 0.54;
+  return clamp(region.h / ratio, 9, 220);
+}
+function sampleRegionStyle(region){
+  var src = filteredBase();
+  var g = src.getContext("2d");
+  var x0 = clamp(Math.floor(region.x), 0, src.width - 1);
+  var y0 = clamp(Math.floor(region.y), 0, src.height - 1);
+  var x1 = clamp(Math.ceil(region.x + region.w), x0 + 1, src.width);
+  var y1 = clamp(Math.ceil(region.y + region.h), y0 + 1, src.height);
+  var pad = 5;
+  var rx0 = clamp(x0 - pad, 0, src.width - 1), ry0 = clamp(y0 - pad, 0, src.height - 1);
+  var rx1 = clamp(x1 + pad, rx0 + 1, src.width), ry1 = clamp(y1 + pad, ry0 + 1, src.height);
+  var img;
+  try { img = g.getImageData(rx0, ry0, rx1 - rx0, ry1 - ry0); }
+  catch (e) { return {bg:"#ffffff", color:"#111111", fontSize:estimateFontSize(region)}; }
+  function pixel(x, y){
+    var i = ((y - ry0) * img.width + (x - rx0)) * 4;
+    return [img.data[i], img.data[i + 1], img.data[i + 2]];
+  }
+  function median(list){
+    var sorted = list.slice().sort(function(a, b){ return a - b; });
+    return sorted[Math.floor(sorted.length / 2)] || 0;
+  }
+  var rs = [], gs = [], bs = [];
+  var stepX = Math.max(1, Math.floor((rx1 - rx0) / 90));
+  var stepY = Math.max(1, Math.floor((ry1 - ry0) / 90));
+  for (var x = rx0; x < rx1; x += stepX){
+    [ry0, ry0 + 1, ry1 - 2, ry1 - 1].forEach(function(y){
+      if (y >= ry0 && y < ry1){ var px = pixel(x, y); rs.push(px[0]); gs.push(px[1]); bs.push(px[2]); }
+    });
+  }
+  for (var y = ry0; y < ry1; y += stepY){
+    [rx0, rx0 + 1, rx1 - 2, rx1 - 1].forEach(function(xx){
+      if (xx >= rx0 && xx < rx1){ var px = pixel(xx, y); rs.push(px[0]); gs.push(px[1]); bs.push(px[2]); }
+    });
+  }
+  var bg = [median(rs), median(gs), median(bs)];
+  var inside = [];
+  var sx = Math.max(1, Math.floor((x1 - x0) / 110));
+  var sy = Math.max(1, Math.floor((y1 - y0) / 60));
+  for (var ix = x0; ix < x1; ix += sx){
+    for (var iy = y0; iy < y1; iy += sy){
+      var q = pixel(ix, iy);
+      var dist = Math.hypot(q[0] - bg[0], q[1] - bg[1], q[2] - bg[2]);
+      if (dist > 70) inside.push({px:q, dist:dist});
+    }
+  }
+  var color;
+  if (inside.length >= 4){
+    inside.sort(function(a, b){ return b.dist - a.dist; });
+    var take = inside.slice(0, Math.max(3, Math.floor(inside.length * 0.45)));
+    var sum = [0, 0, 0];
+    take.forEach(function(it){ sum[0] += it.px[0]; sum[1] += it.px[1]; sum[2] += it.px[2]; });
+    color = rgbHex(sum[0] / take.length, sum[1] / take.length, sum[2] / take.length);
+  } else {
+    var lum = 0.2126 * bg[0] + 0.7152 * bg[1] + 0.0722 * bg[2];
+    color = lum > 140 ? "#111111" : "#ffffff";
+  }
+  return {
+    bg: rgbHex(bg[0], bg[1], bg[2]),
+    color: color,
+    fontSize: estimateFontSize(region)
+  };
+}
+function applyOcrEdit(){
+  var region = selectedRegion();
+  var existing = region ? textEditForRegion(region.id) : null;
+  var sel = selectedObj();
+  if (!existing && sel && sel.type === "textedit") existing = sel;
+  if (!region && !existing){
+    toast("Pehle kisi text wale box par tap karein");
+    return;
+  }
+  var text = $("ocrTextInput").value.replace(/\s+/g, " ").trim();
+  if (existing){
+    existing.text = text;
+    state.selectedId = existing.id;
+  } else {
+    var style = sampleRegionStyle(region);
+    var obj = {
+      id: uid++, type: "textedit", regionId: region.id,
+      x: region.x, y: region.y, w: region.w, h: region.h,
+      text: text, origText: region.text || "",
+      bg: style.bg, color: style.color, fontSize: style.fontSize
+    };
+    state.objects.push(obj);
+    state.selectedId = obj.id;
+  }
+  pushHistory(); render(); updateOcrUI();
+  toast(text ? "Text badal gaya — Download karne par naya text ayega" : "Purana text mit gaya");
+}
+function revertOcrEdit(){
+  var region = selectedRegion();
+  var existing = region ? textEditForRegion(region.id) : null;
+  var sel = selectedObj();
+  if (!existing && sel && sel.type === "textedit") existing = sel;
+  if (!existing){ toast("Wapas karne ke liye koi badla hua text nahi hai"); return; }
+  state.objects = state.objects.filter(function(o){ return o.id !== existing.id; });
+  if (state.selectedId === existing.id) state.selectedId = null;
+  pushHistory(); render(); updateOcrUI();
+  toast("Original text wapas aa gaya");
+}
+function regionsFromItems(items, scale){
+  var out = [];
+  (items || []).forEach(function(item){
+    if (!item || !item.bbox) return;
+    var text = (item.text || "").replace(/\s+/g, " ").trim();
+    if (!text || !/[0-9A-Za-z]/.test(text)) return;
+    if (typeof item.confidence === "number" && item.confidence < 28) return;
+    var x = item.bbox.x0 / scale, y = item.bbox.y0 / scale;
+    var w = (item.bbox.x1 - item.bbox.x0) / scale;
+    var h = (item.bbox.y1 - item.bbox.y0) / scale;
+    if (w < 8 || h < 6) return;
+    out.push({id:uid++, x:x, y:y, w:w, h:h, text:text,
+              confidence:typeof item.confidence === "number" ? item.confidence : 60});
+  });
+  out.sort(function(a, b){ return b.confidence - a.confidence; });
+  var kept = [];
+  out.forEach(function(r){
+    var dup = kept.some(function(k){
+      var ix = Math.max(0, Math.min(r.x + r.w, k.x + k.w) - Math.max(r.x, k.x));
+      var iy = Math.max(0, Math.min(r.y + r.h, k.y + k.h) - Math.max(r.y, k.y));
+      var inter = ix * iy;
+      var union = r.w * r.h + k.w * k.h - inter;
+      return union > 0 && inter / union > 0.72;
+    });
+    if (!dup) kept.push(r);
+  });
+  kept.sort(function(a, b){ return (a.y - b.y) || (a.x - b.x); });
+  return kept.slice(0, 300);
+}
+function groupWordsIntoLines(words, scale){
+  var items = (words || []).filter(function(w){
+    return w && w.bbox && (w.text || "").trim() &&
+      (typeof w.confidence !== "number" || w.confidence >= 28);
+  }).map(function(w){
+    return {text:w.text.trim(), bbox:w.bbox, confidence:w.confidence};
+  });
+  items.sort(function(a, b){
+    return ((a.bbox.y0 + a.bbox.y1) / 2 - (b.bbox.y0 + b.bbox.y1) / 2) || (a.bbox.x0 - b.bbox.x0);
+  });
+  var lines = [];
+  items.forEach(function(word){
+    var cy = (word.bbox.y0 + word.bbox.y1) / 2;
+    var line = null;
+    lines.forEach(function(l){
+      var overlap = Math.min(word.bbox.y1, l.bbox.y1) - Math.max(word.bbox.y0, l.bbox.y0);
+      var minH = Math.min(word.bbox.y1 - word.bbox.y0, l.bbox.y1 - l.bbox.y0);
+      if (overlap > minH * 0.45 && Math.abs(cy - (l.bbox.y0 + l.bbox.y1) / 2) < minH) line = l;
+    });
+    if (!line){
+      line = {words:[], bbox:{x0:word.bbox.x0, y0:word.bbox.y0, x1:word.bbox.x1, y1:word.bbox.y1}, confidence:0};
+      lines.push(line);
+    }
+    line.words.push(word);
+    line.bbox.x0 = Math.min(line.bbox.x0, word.bbox.x0);
+    line.bbox.y0 = Math.min(line.bbox.y0, word.bbox.y0);
+    line.bbox.x1 = Math.max(line.bbox.x1, word.bbox.x1);
+    line.bbox.y1 = Math.max(line.bbox.y1, word.bbox.y1);
+  });
+  var merged = lines.map(function(l){
+    l.words.sort(function(a, b){ return a.bbox.x0 - b.bbox.x0; });
+    var conf = l.words.reduce(function(sum, w){ return sum + (w.confidence || 60); }, 0) / l.words.length;
+    return {text:l.words.map(function(w){ return w.text; }).join(" "), bbox:l.bbox, confidence:conf};
+  });
+  return regionsFromItems(merged, scale);
+}
+function parseOcrData(data, scale){
+  if (!data) return [];
+  var regions = regionsFromItems(data.lines, scale);
+  if (regions.length) return regions;
+  if (data.blocks && data.blocks.length){
+    var lines = [];
+    data.blocks.forEach(function(block){
+      (block.paragraphs || []).forEach(function(para){
+        (para.lines || []).forEach(function(line){ lines.push(line); });
+      });
+    });
+    regions = regionsFromItems(lines, scale);
+    if (regions.length) return regions;
+  }
+  return groupWordsIntoLines(data.words, scale);
+}
+function waitForTesseract(){
+  return new Promise(function(resolve, reject){
+    var waited = 0;
+    (function check(){
+      if (typeof Tesseract !== "undefined" && Tesseract.createWorker) return resolve();
+      if (window.__ocrScriptFailed) return reject(new Error("Tesseract load nahi hua"));
+      waited += 250;
+      if (waited > 25000) return reject(new Error("Tesseract load nahi hua"));
+      setTimeout(check, 250);
+    })();
+  });
+}
+function getOcrWorker(){
+  if (!ocrWorkerPromise){
+    ocrWorkerPromise = waitForTesseract().then(function(){
+      return Tesseract.createWorker("eng", 1, {
+        logger: function(m){
+          if (!ocrRunning || !m || !m.status) return;
+          var pct = typeof m.progress === "number" ? " " + Math.round(m.progress * 100) + "%" : "";
+          var label = m.status === "recognizing text" ? "Text pehchana ja raha hai"
+            : m.status.indexOf("loading") === 0 || m.status.indexOf("initializing") === 0
+              ? "OCR tayyar ho raha hai (pehli dafa thora waqt lagega)"
+              : m.status;
+          updateOcrUI(label + "\u2026" + pct);
+        }
+      });
+    }).catch(function(err){
+      ocrWorkerPromise = null;
+      throw err;
+    });
+  }
+  return ocrWorkerPromise;
+}
+async function runOCR(auto){
+  if (!state.base || ocrRunning) return;
+  var runId = ++ocrRunSeq;
+  var baseId = state.baseId;
+  ocrLastError = null;
+  ocrRunning = true;
+  updateOcrUI("Screenshot ka text pehchana ja raha hai\u2026");
+  try {
+    var worker = await getOcrWorker();
+    if (runId !== ocrRunSeq || baseId !== state.baseId) return;
+    var maxDim = Math.max(state.base.width, state.base.height);
+    var scale = maxDim < 1400 ? Math.min(2.2, 1400 / maxDim)
+      : maxDim > 3200 ? 3200 / maxDim : 1;
+    var cnv = makeCanvas(state.base.width * scale, state.base.height * scale);
+    var g = cnv.getContext("2d");
+    g.fillStyle = "#ffffff"; g.fillRect(0, 0, cnv.width, cnv.height);
+    g.drawImage(state.base, 0, 0, cnv.width, cnv.height);
+    var blob = await new Promise(function(resolve){ cnv.toBlob(resolve, "image/png"); });
+    var result = await worker.recognize(blob || cnv, {}, {blocks:true});
+    if (runId !== ocrRunSeq || baseId !== state.baseId) return;
+    var regions = parseOcrData(result && result.data, scale);
+    state.ocrRegions = regions;
+    state.selectedRegionId = null;
+    rememberOcrRegions();
+    if (regions.length){
+      setTool("ocredit");
+      updateOcrUI(regions.length + " text hisse pehchane gaye hain. Kisi box par tap karke text badlein.");
+      toast("Text pehchan liya gaya — box par tap karke badlein");
+    } else {
+      updateOcrUI("Is screenshot mein text nahi pehchana gaya. Edit Text tool se text ke gird drag karke khud box bana lein.");
+      if (!auto) toast("Text nahi pehchana gaya — drag karke box banayein");
+    }
+    render();
+  } catch (err) {
+    if (runId === ocrRunSeq && baseId === state.baseId){
+      ocrLastError = "OCR load nahi ho saka (internet check karein). Phir bhi Edit Text tool se text ke gird drag karke box bana kar text badal sakte hain.";
+      updateOcrUI(ocrLastError);
+      if (!auto) toast("OCR nahi chal saka — drag karke box banayein");
+    }
+  } finally {
+    if (runId === ocrRunSeq){
+      ocrRunning = false;
+      updateOcrUI(ocrLastError || undefined);
+      render();
+    }
+  }
+}
+$("btnOcr").addEventListener("click", function(){ runOCR(false); });
+$("btnOcrApply").addEventListener("click", applyOcrEdit);
+$("btnOcrRevert").addEventListener("click", revertOcrEdit);
+$("ocrTextInput").addEventListener("keydown", function(e){
+  if (e.key === "Enter"){ e.preventDefault(); applyOcrEdit(); }
+});
+
+/* ---------------- export ---------------- */
+function exportCanvas(){
+  var size = outputSize();
+  var cnv = makeCanvas(size.w, size.h);
+  var g = cnv.getContext("2d");
+  renderTo(g, cnv, true);
+  return cnv;
+}
+function download(){
+  if (!state.base) return;
+  var format = $("formatSelect").value;
+  var mime = format === "jpeg" ? "image/jpeg" : (format === "webp" ? "image/webp" : "image/png");
+  var ext = format === "jpeg" ? "jpg" : format;
+  var cnv = exportCanvas();
+  if (format === "jpeg"){
+    var flat = makeCanvas(cnv.width, cnv.height);
+    var g = flat.getContext("2d");
+    g.fillStyle = "#ffffff"; g.fillRect(0,0,flat.width,flat.height);
+    g.drawImage(cnv,0,0);
+    cnv = flat;
+  }
+  cnv.toBlob(function(blob){
+    if (!blob){ toast("Download nahi ho saka, PNG try karein"); return; }
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = state.fileName + "-edited." + ext;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+    toast("Download ho gaya — " + a.download);
+  }, mime, 0.92);
+}
+$("btnDownload").addEventListener("click", download);
+$("btnDownloadHeader").addEventListener("click", download);
+$("btnCopy").addEventListener("click", function(){
+  if (!state.base) return;
+  var cnv = exportCanvas();
+  cnv.toBlob(function(blob){
+    if (!blob || !navigator.clipboard || typeof ClipboardItem === "undefined"){
+      toast("Copy is browser mein nahi ho raha — Download kar lein");
+      return;
+    }
+    navigator.clipboard.write([new ClipboardItem({"image/png":blob})]).then(function(){
+      toast("Copy ho gaya — kahin bhi paste kar dein");
+    }).catch(function(){
+      toast("Copy nahi ho saka — Download kar lein");
+    });
+  }, "image/png");
+});
+
+/* ---------------- keyboard ---------------- */
+$("btnUndo").addEventListener("click", undo);
+$("btnRedo").addEventListener("click", redo);
+document.addEventListener("keydown", function(e){
+  var tag = (e.target.tagName || "").toLowerCase();
+  var typing = tag === "input" || tag === "textarea" || tag === "select";
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z"){
+    e.preventDefault(); e.shiftKey ? redo() : undo(); return;
+  }
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "y"){
+    e.preventDefault(); redo(); return;
+  }
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s"){
+    e.preventDefault(); download(); return;
+  }
+  if (typing || !state.base) return;
+  if (e.key === "Delete" || e.key === "Backspace"){ e.preventDefault(); deleteSelected(); return; }
+  if (e.key === "Escape"){
+    state.selectedId = null; cropRect = null;
+    $("cropBar").classList.remove("show"); render(); return;
+  }
+  if (e.key === "Enter" && cropRect){ applyCrop(); return; }
+  var key = e.key.toLowerCase();
+  for (var i=0;i<TOOLS.length;i++)
+    if (TOOLS[i].key === key){ setTool(TOOLS[i].id); return; }
+});
+})();
+</script>
+</body>
+</html>
