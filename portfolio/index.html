@@ -17,9 +17,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<script>document.documentElement.classList.add("js");document.documentElement.setAttribute("data-theme","light");</script>
+<script>document.documentElement.classList.add("js");document.documentElement.setAttribute("data-theme","light");if(window.scrollY>120)document.documentElement.classList.add("nav-scrolled");</script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Asim Safeer","jobTitle":"Founder & Owner","worksFor":{"@type":"Organization","name":"Asim Digital Hub","url":"https://asimdigitalhub.com"},"address":{"@type":"PostalAddress","addressLocality":"Islamabad","addressCountry":"PK"},"email":"asimsafeer2001@gmail.com","telephone":"+923408426817","image":"https://asimdigitalhub.github.io/portfolio/assets/asim-safeer.jpg","url":"https://asimdigitalhub.github.io/portfolio/","sameAs":["https://www.youtube.com/@asimdigitalhub","https://www.instagram.com/asimdigital.hub/","https://asimdigitalhub.blogspot.com","https://asimdigitalhub.com"]}
+{"@context":"https://schema.org","@type":"Person","name":"Asim Safeer","jobTitle":"Founder & Owner","worksFor":{"@type":"Organization","name":"Asim Digital Hub","url":"https://asimdigitalhub.com"},"address":{"@type":"PostalAddress","addressLocality":"Islamabad","addressCountry":"PK"},"email":"support@asimdigitalhub.com","telephone":"+923408426817","image":"https://asimdigitalhub.github.io/portfolio/assets/asim-safeer.jpg","url":"https://asimdigitalhub.github.io/portfolio/","sameAs":["https://www.youtube.com/@asimdigitalhub","https://www.instagram.com/asimdigital.hub/","https://asimdigitalhub.blogspot.com","https://asimdigitalhub.com"]}
 </script>
 <style>
 :root,[data-theme="light"]{color-scheme:light;--bg:#ffffff;--bg2:#f6f7f6;--panel:#ffffff;--panel2:#ffffff;--ink:#1a211d;--muted:#525d56;--faint:#7c867f;--gold:#a07d2c;--gold2:#8a6a1f;--emerald:#17684e;--emerald2:#1f7a5c;--line:rgba(160,125,44,.4);--line2:#e3e8e3;--nav-bg:rgba(255,255,255,.94);--hover:rgba(26,33,29,.05);--tint:#eef5f1;--gold-tint:#faf6ec;--strip-bg:#173a2e;--strip-ink:#ece5d2;--gold-btn-bg:#a07d2c;--gold-btn-ink:#ffffff;--shadow:0 12px 32px rgba(23,35,28,.10);--serif:"Marcellus",Georgia,serif;--sans:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--bottom-padding:0px}
@@ -56,6 +56,13 @@ nav .wrap{width:min(1280px,100% - 40px)}
 .nav-cta{background:var(--emerald);color:#fff !important;padding:11px 17px !important;font-weight:800;margin-left:6px}
 .nav-cta:hover{background:var(--emerald2)}
 .nav-links a[href="#books"],.nav-links a[href="#reviews"]{display:none}
+/* Scroll-aware nav controls: Light/Dark toggle and nav WhatsApp stay hidden at the
+   top of the page and fade/slide in once the visitor scrolls down. Their space in
+   the nav is always reserved, so the nav height never jumps. */
+html.js .theme-toggle{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-10px) scale(.96);transition:opacity .35s ease,transform .35s ease,visibility 0s linear .35s}
+html.js .nav-cta{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-10px) scale(.96);transition:opacity .35s ease,transform .35s ease,visibility 0s linear .35s,background-color .2s ease}
+html.js.nav-scrolled .theme-toggle{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition:opacity .35s ease,transform .35s ease,visibility 0s}
+html.js.nav-scrolled .nav-cta{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition:opacity .35s ease .07s,transform .35s ease .07s,visibility 0s,background-color .2s ease}
 @media(max-width:1020px){.nav-links a:not(.nav-cta){display:none}}
 @media(max-width:640px){
 .nav-in{grid-template-columns:1fr auto;grid-template-areas:"brand links" "toggle toggle";row-gap:10px;padding:10px 0 12px}
@@ -194,7 +201,7 @@ footer{padding:36px 0 calc(36px + max(env(safe-area-inset-bottom,0px),var(--bott
 .reveal{opacity:1;transform:none}
 html.js .reveal{opacity:1;transform:translateY(12px);transition:transform .6s ease}
 html.js .reveal.in{transform:none}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.marquee-track{animation:none}html.js .reveal{opacity:1;transform:none;transition:none}.btn,.svc,body{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.marquee-track{animation:none}html.js .reveal{opacity:1;transform:none;transition:none}.btn,.svc,body{transition:none}html.js .theme-toggle,html.js .nav-cta,html.js.nav-scrolled .theme-toggle,html.js.nav-scrolled .nav-cta{transition:none;transform:none}}
 </style>
 </head>
 <body>
@@ -340,12 +347,12 @@ html.js .reveal.in{transform:none}
 <p class="lede">Message me on WhatsApp with what you need — a card, a website, an app, or marketing. I reply with a live demo and a clear price.</p>
 <div class="cta-row">
 <a class="btn btn-wa" href="https://wa.me/923408426817?text=Assalamualaikum%20Asim%2C%20mujhe%20aap%20ki%20service%20chahiye." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.04 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.82 9.82 0 0 1 9.88 9.89c0 5.45-4.44 9.88-9.89 9.88m8.42-18.3A11.82 11.82 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.48-8.41"/></svg>WhatsApp 0340 8426817</a>
-<a class="btn btn-gold" href="mailto:asimsafeer2001@gmail.com">Email Me</a>
+<a class="btn btn-gold" href="mailto:support@asimdigitalhub.com">Email Me</a>
 </div>
 </div>
 <div class="contact-cards reveal">
 <a class="ccard" href="https://wa.me/923408426817" target="_blank" rel="noopener"><small>WhatsApp</small><b>+92 340 8426817</b><p>Fastest reply — Mon–Sat, 9 AM – 9 PM</p></a>
-<a class="ccard" href="mailto:asimsafeer2001@gmail.com"><small>Email</small><b>asimsafeer2001@gmail.com</b><p>For detailed project enquiries</p></a>
+<a class="ccard" href="mailto:support@asimdigitalhub.com"><small>Email</small><b>support@asimdigitalhub.com</b><p>For detailed project enquiries</p></a>
 <div class="ccard"><small>Location</small><b>Islamabad, Pakistan</b><p>Originally from Muzaffarabad, Azad Kashmir · Working worldwide, delivered online</p></div>
 </div>
 </div></section>
@@ -375,6 +382,17 @@ if(meta)meta.setAttribute("content",mode==="dark"?"#0a0b0a":"#ffffff");
 setTheme("light");
 lightBtn.addEventListener("click",function(){setTheme("light");});
 darkBtn.addEventListener("click",function(){setTheme("dark");});
+/* Show the Light/Dark toggle and nav WhatsApp only after scrolling down;
+   both hide again back at the top. */
+var navTicking=false;
+function updateNavControls(){
+document.documentElement.classList.toggle("nav-scrolled",window.scrollY>120);
+navTicking=false;
+}
+window.addEventListener("scroll",function(){
+if(!navTicking){navTicking=true;requestAnimationFrame(updateNavControls);}
+},{passive:true});
+updateNavControls();
 var items=["Digital Invitation Cards","Website Development","Android Apps","SEO Services","Digital Marketing","AI Chatbots","Online Stores","Social Media Panel"];
 var html="";
 for(var r=0;r<2;r++){for(var i=0;i<items.length;i++){html+="<span>"+items[i]+"</span>";}}
