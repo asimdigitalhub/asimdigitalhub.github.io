@@ -1,0 +1,145 @@
+// ASIM DIGITAL HUB — WhatsApp Bot Server
+// Pairing code, bot commands (.menu waghera), channel react, polls, REST API
+const express = require('express');
+const cors = require('cors');
+const pino = require('pino');
+const {
+  default: makeWASocket,
+  useMultiFileAuthState,
+  DisconnectReason,
+  fetchLatestBaileysVersion
+} = require('@whiskeysockets/baileys');
+
+const app = express();
+app.use(cors());
+app.use(express.json());
+
+const sessions = new Map(); // number -> sock
+
+const MENU = `🤖 *ASIM DIGITAL HUB — WhatsApp Bot*
+by Asim Safeer
+
+📌 *Commands:*
+.menu — ye menu
+.ping — bot online hai ya nahi
+.alive — bot status
+.owner — owner ki maloomat
+.price — services ki prices
+.order — order karne ke liye
+.poll Sawal | Option1 | Option2 — poll banayein
+.react <emoji> — message par reaction
+
+📞 WhatsApp: 0340 8426817
+🌐 Portfolio: https://asimdigitalhub.github.io/portfolio/`;
+
+const PRICES = `💰 *Asim Digital Hub — Prices*
+💌 Wedding Card: Rs 1,199
+🎂 Birthday Invitation: Rs 999
+🎉 Birthday Wish: Rs 499
+🙏 Thank You Card: Rs 499
+📈 TikTok Followers (1000): Rs 799
+❤️ TikTok Likes (1000): Rs 199
+👀 TikTok Views (1000): Rs 9
+Order: WhatsApp 0340 8426817`;
+
+async function startSession(number) {
+  if (sessions.has(number)) return sessions.get(number);
+  const { state, saveCreds } = await useMultiFileAuthState(`./sessions/${number}`);
+  const { version } = await fetchLatestBaileysVersion();
+  const sock = makeWASocket({
+    version,
+    auth: state,
+    logger: pino({ level: 'silent' }),
+    printQRInTerminal: false,
+    browser: ['Asim Digital Hub', 'Chrome', '1.0.0']
+  });
+  sessions.set(number, sock);
+  sock.ev.on('creds.update', saveCreds);
+  sock.ev.on('connection.update', (u) => {
+    const { connection, lastDisconnect } = u;
+    if (connection === 'close') {
+      const code = lastDisconnect?.error?.output?.statusCode;
+      sessions.delete(number);
+      if (code !== DisconnectReason.loggedOut) startSession(number).catch(() => {});
+    }
+    if (connection === 'open') console.log('Connected:', number);
+  });
+  sock.ev.on('messages.upsert', async ({ messages }) => {
+    for (const m of messages) {
+      if (!m.message || m.key.fromMe) continue;
+      const text = m.message.conversation || m.message.extendedTextMessage?.text || '';
+      const cmd = text.trim().toLowerCase();
+      const jid = m.key.remoteJid;
+      try {
+        if (cmd === '.menu' || cmd === '.help') await sock.sendMessage(jid, { text: MENU });
+        else if (cmd === '.ping') await sock.sendMessage(jid, { text: '🏓 Pong! Bot online hai.' });
+        else if (cmd === '.alive') await sock.sendMessage(jid, { text: '✅ Asim Digital Hub Bot chal raha hai.' });
+        else if (cmd === '.owner') await sock.sendMessage(jid, { text: '👑 Owner: Asim Safeer\nAsim Digital Hub (SMC-Private) Limited\nWhatsApp: 0340 8426817\nEmail: support@asimdigitalhub.com' });
+        else if (cmd === '.price') await sock.sendMessage(jid, { text: PRICES });
+        else if (cmd === '.order') await sock.sendMessage(jid, { text: '🛒 Order ke liye WhatsApp karein: https://wa.me/923408426817' });
+        else if (cmd.startsWith('.poll ')) {
+          const parts = text.slice(6).split('|').map(s => s.trim()).filter(Boolean);
+          if (parts.length >= 3) await sock.sendMessage(jid, { poll: { name: parts[0], values: parts.slice(1), selectableCount: 1 } });
+          else await sock.sendMessage(jid, { text: 'Istemaal: .poll Sawal | Option1 | Option2' });
+        }
+        else if (cmd.startsWith('.react ')) {
+          const emoji = text.slice(7).trim() || '❤️';
+          await sock.sendMessage(jid, { react: { text: emoji, key: m.key } });
+        }
+      } catch (e) { console.error(e.message); }
+    }
+  });
+  return sock;
+}
+
+// POST /pair { number: "923408426817" } -> { code: "XXXX-XXXX" }
+app.post('/pair', async (req, res) => {
+  try {
+    const number = String(req.body.number || '').replace(/\D/g, '');
+    if (!number || number.length < 10) return res.status(400).json({ error: 'Sahi number likhein, country code ke saath' });
+    const sock = await startSession(number);
+    if (sock.authState.creds.registered) return res.json({ status: 'already_connected' });
+    await new Promise(r => setTimeout(r, 1500));
+    const code = await sock.requestPairingCode(number);
+    res.json({ code, valid_seconds: 60 });
+  } catch (e) { res.status(500).json({ error: e.message }); }
+});
+
+// POST /send { number, to, text }
+app.post('/send', async (req, res) => {
+  try {
+    const sock = sessions.get(String(req.body.number || '').replace(/\D/g, ''));
+    if (!sock) return res.status(404).json({ error: 'Session nahi mila, pehle pair karein' });
+    const to = String(req.body.to || '').replace(/\D/g, '') + '@s.whatsapp.net';
+    await sock.sendMessage(to, { text: String(req.body.text || '') });
+    res.json({ ok: true });
+  } catch (e) { res.status(500).json({ error: e.message }); }
+});
+
+// POST /poll { number, to, question, options: [] }
+app.post('/poll', async (req, res) => {
+  try {
+    const sock = sessions.get(String(req.body.number || '').replace(/\D/g, ''));
+    if (!sock) return res.status(404).json({ error: 'Session nahi mila, pehle pair karein' });
+    const to = String(req.body.to || '').replace(/\D/g, '') + '@s.whatsapp.net';
+    await sock.sendMessage(to, { poll: { name: req.body.question, values: req.body.options || [], selectableCount: 1 } });
+    res.json({ ok: true });
+  } catch (e) { res.status(500).json({ error: e.message }); }
+});
+
+// POST /channel/react { number, channelJid, messageId, emoji }
+app.post('/channel/react', async (req, res) => {
+  try {
+    const sock = sessions.get(String(req.body.number || '').replace(/\D/g, ''));
+    if (!sock) return res.status(404).json({ error: 'Session nahi mila, pehle pair karein' });
+    await sock.sendMessage(req.body.channelJid, {
+      react: { text: req.body.emoji || '❤️', key: { remoteJid: req.body.channelJid, id: req.body.messageId, fromMe: false } }
+    });
+    res.json({ ok: true });
+  } catch (e) { res.status(500).json({ error: e.message }); }
+});
+
+app.get('/', (req, res) => res.json({ name: 'Asim Digital Hub WhatsApp Bot', status: 'online', sessions: sessions.size }));
+
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => console.log('Asim WhatsApp Bot server port', PORT));
