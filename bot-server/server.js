@@ -51,7 +51,7 @@ async function startSession(number) {
     auth: state,
     logger: pino({ level: 'silent' }),
     printQRInTerminal: false,
-    browser: ['Asim Digital Hub', 'Chrome', '1.0.0']
+    browser: ['Ubuntu', 'Chrome', '20.0.04']
   });
   sessions.set(number, sock);
   sock.ev.on('creds.update', saveCreds);
@@ -95,11 +95,14 @@ async function startSession(number) {
 // POST /pair { number: "923408426817" } -> { code: "XXXX-XXXX" }
 app.post('/pair', async (req, res) => {
   try {
-    const number = String(req.body.number || '').replace(/\D/g, '');
+    let number = String(req.body.number || '').replace(/\D/g, '');
+    if (number.startsWith('0')) number = '92' + number.slice(1);
     if (!number || number.length < 10) return res.status(400).json({ error: 'Sahi number likhein, country code ke saath' });
+    const old = sessions.get(number);
+    if (old && !old.authState.creds.registered) { try { old.end(); } catch(e) {} sessions.delete(number); require('fs').rmSync(`./sessions/${number}`, { recursive: true, force: true }); }
     const sock = await startSession(number);
     if (sock.authState.creds.registered) return res.json({ status: 'already_connected' });
-    await new Promise(r => setTimeout(r, 1500));
+    await new Promise(r => setTimeout(r, 3000));
     const code = await sock.requestPairingCode(number);
     res.json({ code, valid_seconds: 60 });
   } catch (e) { res.status(500).json({ error: e.message }); }
