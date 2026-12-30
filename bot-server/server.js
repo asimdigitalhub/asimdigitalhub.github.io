@@ -173,3 +173,50 @@ app.listen(PORT, async () => {
     }
   } catch (e) { console.log('restore error', e.message); }
 });
+
+// ---- Telegram bot (same commands) ----
+async function startTelegram() {
+  const fs = require('fs');
+  let token = process.env.TELEGRAM_TOKEN || '';
+  try { if (!token && fs.existsSync('./telegram-token.txt')) token = fs.readFileSync('./telegram-token.txt', 'utf8').trim(); } catch (e) {}
+  if (!token) { console.log('Telegram token nahi, Telegram bot band'); return; }
+  const api = 'https://api.telegram.org/bot' + token;
+  async function tg(method, body) {
+    const r = await fetch(api + '/' + method, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) });
+    return r.json();
+  }
+  console.log('Telegram bot shuru');
+  let offset = 0;
+  while (true) {
+    try {
+      const data = await tg('getUpdates', { offset, timeout: 30 });
+      for (const u of (data.result || [])) {
+        offset = u.update_id + 1;
+        const msg = u.message;
+        if (!msg || !msg.text) continue;
+        const chatId = msg.chat.id;
+        const text = msg.text.trim();
+        const cmd = text.toLowerCase().replace(/^\//, '.');
+        let reply = null;
+        if (cmd === '.menu' || cmd === '.help' || cmd === '.start') reply = MENU;
+        else if (cmd === '.ping') reply = '🏓 Pong! Bot online hai.';
+        else if (cmd === '.alive') reply = '✅ Asim Digital Hub Bot chal raha hai.';
+        else if (cmd === '.owner') reply = '👑 Owner: Asim Safeer\nAsim Digital Hub (SMC-Private) Limited\nWhatsApp: 0340 8426817\nEmail: support@asimdigitalhub.com';
+        else if (cmd === '.price') reply = PRICES;
+        else if (cmd === '.order') reply = '🛒 Order ke liye WhatsApp karein: https://wa.me/923408426817';
+        else if (cmd.startsWith('.poll ')) {
+          const parts = text.slice(6).split('|').map(s => s.trim()).filter(Boolean);
+          if (parts.length >= 3) await tg('sendPoll', { chat_id: chatId, question: parts[0], options: parts.slice(1).map(o => ({ text: o })) });
+          else reply = 'Istemaal: .poll Sawal | Option1 | Option2';
+        }
+        else if (cmd.startsWith('.react ')) {
+          const emoji = text.slice(7).trim() || '❤️';
+          const r = await tg('setMessageReaction', { chat_id: chatId, message_id: msg.message_id, reaction: [{ type: 'emoji', emoji }] });
+          if (!r.ok) reply = '❌ Reaction nahi laga: ' + (r.description || '');
+        }
+        if (reply) await tg('sendMessage', { chat_id: chatId, text: reply });
+      }
+    } catch (e) { console.log('telegram error', e.message); await new Promise(r => setTimeout(r, 3000)); }
+  }
+}
+startTelegram();
