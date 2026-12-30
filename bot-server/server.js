@@ -192,6 +192,14 @@ async function startTelegram() {
       const data = await tg('getUpdates', { offset, timeout: 30 });
       for (const u of (data.result || [])) {
         offset = u.update_id + 1;
+        if (u.callback_query) {
+          const cq = u.callback_query;
+          const cid = cq.message.chat.id;
+          const map = { price: PRICES, order: '🛒 Order ke liye WhatsApp karein: https://wa.me/923408426817', owner: '👑 Owner: Asim Safeer\nAsim Digital Hub (SMC-Private) Limited\nWhatsApp: 0340 8426817\nEmail: support@asimdigitalhub.com', ping: '🏓 Pong! Bot online hai.' };
+          await tg('answerCallbackQuery', { callback_query_id: cq.id });
+          if (map[cq.data]) await tg('sendMessage', { chat_id: cid, text: map[cq.data] });
+          continue;
+        }
         const msg = u.message;
         if (!msg || !msg.text) continue;
         const chatId = msg.chat.id;
@@ -214,7 +222,10 @@ async function startTelegram() {
           const r = await tg('setMessageReaction', { chat_id: chatId, message_id: msg.message_id, reaction: [{ type: 'emoji', emoji }] });
           if (!r.ok) reply = '❌ Reaction nahi laga: ' + (r.description || '');
         }
-        if (reply) await tg('sendMessage', { chat_id: chatId, text: reply });
+        if (reply) {
+          const kb = (cmd === '.start' || cmd === '.menu' || cmd === '.help') ? { inline_keyboard: [[{ text: '💰 Prices', callback_data: 'price' }, { text: '🛒 Order', callback_data: 'order' }], [{ text: '👑 Owner', callback_data: 'owner' }, { text: '🏓 Ping', callback_data: 'ping' }], [{ text: '🌐 Portfolio', url: 'https://asimdigitalhub.github.io/portfolio/' }, { text: '📱 WhatsApp', url: 'https://wa.me/923408426817' }]] } : undefined;
+          await tg('sendMessage', { chat_id: chatId, text: reply, reply_markup: kb });
+        }
       }
     } catch (e) { console.log('telegram error', e.message); await new Promise(r => setTimeout(r, 3000)); }
   }
