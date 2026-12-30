@@ -154,4 +154,14 @@ app.post('/channel/react', async (req, res) => {
 app.get('/', (req, res) => res.json({ name: 'Asim Digital Hub WhatsApp Bot', status: 'online', sessions: sessions.size }));
 
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => console.log('Asim WhatsApp Bot server port', PORT));
+app.listen(PORT, async () => {
+  console.log('Asim WhatsApp Bot server port', PORT);
+  try {
+    const fs = require('fs');
+    if (fs.existsSync('./sessions')) {
+      for (const num of fs.readdirSync('./sessions')) {
+        if (/^\d+$/.test(num)) { console.log('Restoring session', num); startSession(num).catch(() => {}); }
+      }
+    }
+  } catch (e) { console.log('restore error', e.message); }
+});
