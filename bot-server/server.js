@@ -186,6 +186,17 @@ async function startTelegram() {
     return r.json();
   }
   console.log('Telegram bot shuru');
+  const FORCE_CHANNEL = '@AsimDigitalHub';
+  async function joinedChannel(userId) {
+    try {
+      const r = await tg('getChatMember', { chat_id: FORCE_CHANNEL, user_id: userId });
+      const st = r && r.result && r.result.status;
+      return ['member','administrator','creator'].includes(st);
+    } catch (e) { return true; }
+  }
+  async function askJoin(chatId) {
+    await tg('sendMessage', { chat_id: chatId, text: '👋 Khush Aamdeed Asim Digital Hub Bot mein!\n\nBot istemaal karne se pehle hamara channel join karein, phir /start dabayein.', reply_markup: { inline_keyboard: [[{ text: '📢 Channel Join Karein', url: 'https://t.me/AsimDigitalHub' }], [{ text: '✅ Join Kar Liya', callback_data: 'checkjoin' }]] } });
+  }
   let offset = 0;
   while (true) {
     try {
@@ -197,12 +208,19 @@ async function startTelegram() {
           const cid = cq.message.chat.id;
           const map = { price: PRICES, order: '🛒 Order ke liye WhatsApp karein: https://wa.me/923408426817', owner: '👑 Owner: Asim Safeer\nAsim Digital Hub (SMC-Private) Limited\nWhatsApp: 0340 8426817\nEmail: support@asimdigitalhub.com', ping: '🏓 Pong! Bot online hai.' };
           await tg('answerCallbackQuery', { callback_query_id: cq.id });
+          if (cq.data === 'checkjoin') {
+            if (await joinedChannel(cq.from.id)) await tg('sendMessage', { chat_id: cid, text: MENU, reply_markup: { inline_keyboard: [[{ text: '💰 Prices', callback_data: 'price' }, { text: '🛒 Order', callback_data: 'order' }], [{ text: '👑 Owner', callback_data: 'owner' }, { text: '🏓 Ping', callback_data: 'ping' }], [{ text: '🌐 Portfolio', url: 'https://asimdigitalhub.github.io/portfolio/' }, { text: '📱 WhatsApp', url: 'https://wa.me/923408426817' }]] } });
+            else await askJoin(cid);
+            continue;
+          }
+          if (!(await joinedChannel(cq.from.id))) { await askJoin(cid); continue; }
           if (map[cq.data]) await tg('sendMessage', { chat_id: cid, text: map[cq.data] });
           continue;
         }
         const msg = u.message;
         if (!msg || !msg.text) continue;
         const chatId = msg.chat.id;
+        if (msg.chat.type === 'private' && !(await joinedChannel(msg.from.id))) { await askJoin(chatId); continue; }
         const text = msg.text.trim();
         const cmd = text.toLowerCase().replace(/^\//, '.');
         let reply = null;
