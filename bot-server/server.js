@@ -68,7 +68,7 @@ async function startSession(number) {
   sock.ev.on('messages.upsert', async ({ messages }) => {
     for (const m of messages) {
       if (!m.message || m.key.fromMe) continue;
-      const text = m.message.conversation || m.message.extendedTextMessage?.text || '';
+      const ext = m.message.extendedTextMessage || {}; const text = m.message.conversation || ext.text || ''; const fullText = text + ' ' + (ext.matchedText || '') + ' ' + (ext.canonicalUrl || '');
       const cmd = text.trim().toLowerCase();
       const jid = m.key.remoteJid;
       try {
@@ -87,7 +87,7 @@ async function startSession(number) {
           const parts = text.trim().split(/\s+/);
           const link = parts[1] || '';
           const emoji = parts[2] || '❤️';
-          const m2 = link.match(/channel\/([0-9A-Za-z]+)\/(\d+)/);
+          const m2 = fullText.match(/channel\/([0-9A-Za-z]+)\/(\d+)/);
           if (!m2) await sock.sendMessage(jid, { text: 'Istemaal: .channelreact <channel post link> <emoji>' });
           else { await sock.newsletterReactMessage(m2[1] + '@newsletter', m2[2], emoji); await sock.sendMessage(jid, { text: '✅ Channel post par reaction lag gaya: ' + emoji }); }
         }
