@@ -89,7 +89,15 @@ async function startSession(number) {
           const emoji = parts[2] || '❤️';
           const m2 = fullText.match(/channel\/([0-9A-Za-z]+)\/(\d+)/);
           if (!m2) await sock.sendMessage(jid, { text: 'Istemaal: .channelreact <channel post link> <emoji>' });
-          else { await sock.newsletterReactMessage(m2[1] + '@newsletter', m2[2], emoji); await sock.sendMessage(jid, { text: '✅ Channel post par reaction lag gaya: ' + emoji }); }
+          else {
+            try {
+              const meta = await sock.newsletterMetadata('invite', m2[1]);
+              const chanJid = meta && meta.id ? meta.id : m2[1] + '@newsletter';
+              try { await sock.newsletterFollow(chanJid); } catch (e) {}
+              await sock.newsletterReactMessage(chanJid, m2[2], emoji);
+              await sock.sendMessage(jid, { text: '✅ Channel post par reaction lag gaya: ' + emoji });
+            } catch (e) { await sock.sendMessage(jid, { text: '❌ Reaction nahi laga: ' + e.message }); }
+          }
         }
         else if (cmd.startsWith('.react ')) {
           const emoji = text.slice(7).trim() || '❤️';
