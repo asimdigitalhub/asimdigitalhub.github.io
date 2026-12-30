@@ -28,6 +28,7 @@ by Asim Safeer
 .order — order karne ke liye
 .poll Sawal | Option1 | Option2 — poll banayein
 .react <emoji> — message par reaction
+.channelreact <channel post link> <emoji> — channel post par reaction
 
 📞 WhatsApp: 0340 8426817
 🌐 Portfolio: https://asimdigitalhub.github.io/portfolio/`;
@@ -81,6 +82,14 @@ async function startSession(number) {
           const parts = text.slice(6).split('|').map(s => s.trim()).filter(Boolean);
           if (parts.length >= 3) await sock.sendMessage(jid, { poll: { name: parts[0], values: parts.slice(1), selectableCount: 1 } });
           else await sock.sendMessage(jid, { text: 'Istemaal: .poll Sawal | Option1 | Option2' });
+        }
+        else if (cmd.startsWith('.channelreact ')) {
+          const parts = text.trim().split(/\s+/);
+          const link = parts[1] || '';
+          const emoji = parts[2] || '❤️';
+          const m2 = link.match(/channel\/([0-9A-Za-z]+)\/(\d+)/);
+          if (!m2) await sock.sendMessage(jid, { text: 'Istemaal: .channelreact <channel post link> <emoji>' });
+          else { await sock.newsletterReactMessage(m2[1] + '@newsletter', m2[2], emoji); await sock.sendMessage(jid, { text: '✅ Channel post par reaction lag gaya: ' + emoji }); }
         }
         else if (cmd.startsWith('.react ')) {
           const emoji = text.slice(7).trim() || '❤️';
