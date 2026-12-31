@@ -360,3 +360,34 @@ async function startCardBot() {
   }
 }
 startCardBot();
+
+// ---- Daily auto channel post (10 AM Pakistan time) ----
+const DAILY_POSTS = [
+  '💌 Digital Invitation Cards — Wedding card sirf Rs. 1,199! Pehle FREE demo dekhein. Order: https://wa.me/923408426817 — Asim Safeer, Asim Digital Hub',
+  '📚 Asim Safeer ki books bilkul FREE parhein: Digital Marketing aur Online Business. https://t.me/DigitalMarketingBookUrduBot',
+  '📢 Apne business ki promotion hamaray WhatsApp Channel par karwayein — 1 din sirf Rs. 1,000 se shuru. Booking: https://wa.me/923408426817',
+  '🌐 Website, Android App, SEO ya Digital Marketing chahiye? Asim Digital Hub hazir hai. Portfolio: https://asimdigitalhub.github.io/portfolio/',
+  '🎂 Birthday Invitation Rs. 999, Birthday Wish Rs. 499 — apna card khud design karein: https://asimdigitalhub.com/card-panel/'
+];
+async function dailyChannelPost() {
+  const fs = require('fs');
+  setInterval(async () => {
+    try {
+      const now = new Date(Date.now() + 5 * 60 * 60 * 1000); // PKT
+      const today = now.toISOString().slice(0, 10);
+      let last = '';
+      try { last = fs.readFileSync('./last-daily-post.txt', 'utf8').trim(); } catch (e) {}
+      if (now.getUTCHours() === 10 && last !== today) {
+        const sock = sessions.get('923558528276');
+        if (!sock) return;
+        const meta = await sock.newsletterMetadata('invite', '0029Vb98GARGU3BLRJ1Dky47');
+        const chanJid = meta && meta.id ? meta.id : '0029Vb98GARGU3BLRJ1Dky47@newsletter';
+        const idx = Math.floor(Date.now() / 86400000) % DAILY_POSTS.length;
+        await sock.sendMessage(chanJid, { text: DAILY_POSTS[idx] });
+        fs.writeFileSync('./last-daily-post.txt', today);
+        console.log('Daily channel post lag gayi', today);
+      }
+    } catch (e) { console.log('daily post error', e.message); }
+  }, 60000);
+}
+dailyChannelPost();
