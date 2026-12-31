@@ -322,3 +322,32 @@ async function startPromoBot() {
   }
 }
 startPromoBot();
+
+// ---- Invitation Card bot ----
+async function startCardBot() {
+  const fs = require('fs');
+  let token = '';
+  try { if (fs.existsSync('./card-token.txt')) token = fs.readFileSync('./card-token.txt', 'utf8').trim(); } catch (e) {}
+  if (!token) { console.log('Card bot token nahi, band'); return; }
+  const api = 'https://api.telegram.org/bot' + token;
+  async function tg(method, body) {
+    const r = await fetch(api + '/' + method, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) });
+    return r.json();
+  }
+  const TEXT = '💌 Digital Invitation Cards — Asim Digital Hub\nby Asim Safeer\n\n💰 PRICES\n💍 Premium Wedding Invitation — Rs. 1,199\n🚪 Royal Door Wedding Card — Rs. 1,199\n🎂 Birthday Invitation — Rs. 999\n💐 Engagement / Aqiqah Card — Rs. 999\n🎉 Birthday Wish — Rs. 499\n🙏 Thank You Card — Rs. 499\n📜 Digital Marriage License — Rs. 299\n\n✅ Pehle FREE demo dekhein, phir order karein\n✅ Card ka link WhatsApp par milta hai, guests ko app nahi chahiye\n✅ Apna card khud design karne ke liye Card Panel par login karein\n\nNeeche button dabayein 👇';
+  const KB = { inline_keyboard: [[{ text: '🎨 Apna Card Khud Design Karein', url: 'https://asimdigitalhub.com/card-panel/' }], [{ text: '👀 Demo / Cards Dekhein', url: 'https://asimdigitalhub.com/' }], [{ text: '🛒 Order - WhatsApp', url: 'https://wa.me/923408426817' }], [{ text: '⭐ Client Reviews', url: 'https://asimdigitalhub.github.io/client-reviews/' }]] };
+  console.log('Card bot shuru');
+  let offset = 0;
+  while (true) {
+    try {
+      const data = await tg('getUpdates', { offset, timeout: 30 });
+      for (const u of (data.result || [])) {
+        offset = u.update_id + 1;
+        const msg = u.message;
+        if (!msg || !msg.text) continue;
+        await tg('sendMessage', { chat_id: msg.chat.id, text: TEXT, reply_markup: KB });
+      }
+    } catch (e) { console.log('card bot error', e.message); await new Promise(r => setTimeout(r, 3000)); }
+  }
+}
+startCardBot();
