@@ -100,6 +100,15 @@ async function startSession(number) {
             } catch (e) { await sock.sendMessage(jid, { text: '❌ Reaction nahi laga: ' + e.message }); }
           }
         }
+        else if (cmd.startsWith('.channelpost ')) {
+          const postText = text.slice(13).trim();
+          try {
+            const meta = await sock.newsletterMetadata('invite', '0029Vb98GARGU3BLRJ1Dky47');
+            const chanJid = meta && meta.id ? meta.id : '0029Vb98GARGU3BLRJ1Dky47@newsletter';
+            await sock.sendMessage(chanJid, { text: postText });
+            await sock.sendMessage(jid, { text: '✅ Channel par post lag gayi' });
+          } catch (e) { await sock.sendMessage(jid, { text: '❌ Post nahi lagi: ' + e.message }); }
+        }
         else if (cmd.startsWith('.react ')) {
           const emoji = text.slice(7).trim() || '❤️';
           await sock.sendMessage(jid, { react: { text: emoji, key: m.key } });
