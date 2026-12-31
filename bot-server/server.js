@@ -287,3 +287,38 @@ async function startBooksBot() {
   }
 }
 startBooksBot();
+
+// ---- Promotion bot (WhatsApp Channel Paid Promotion) ----
+async function startPromoBot() {
+  const fs = require('fs');
+  let token = '';
+  try { if (fs.existsSync('./promo-token.txt')) token = fs.readFileSync('./promo-token.txt', 'utf8').trim(); } catch (e) {}
+  if (!token) { console.log('Promo bot token nahi, band'); return; }
+  const api = 'https://api.telegram.org/bot' + token;
+  async function tg(method, body) {
+    const r = await fetch(api + '/' + method, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) });
+    return r.json();
+  }
+  const TEXT = '📢 WHATSAPP CHANNEL PAID PROMOTION\n\nApne business, brand, product ya service ki tashheer karwayein hamaray WhatsApp Channel par!\n👉 https://whatsapp.com/channel/0029Vb98GARGU3BLRJ1Dky47\n\n💰 PROMOTION PACKAGES\n1️⃣ 1 Day — Rs. 1,000\n2️⃣ 2 Days — Rs. 1,800\n3️⃣ 3 Days — Rs. 2,500\n4️⃣ 7 Days — Rs. 5,000\n5️⃣ 15 Days — Rs. 8,000\n6️⃣ 30 Days — Rs. 15,000\n\n✅ Business / Product / Website & App / YouTube / Social Media Page / Online Store Promotion\n\n📌 Advance payment, content aap dein ge, schedule share kiya jayega.\n\nBooking ke liye neeche button dabayein 👇';
+  const KB = { inline_keyboard: [[{ text: '📲 Booking - WhatsApp', url: 'https://wa.me/923408426817' }], [{ text: '📢 Channel Dekhein', url: 'https://whatsapp.com/channel/0029Vb98GARGU3BLRJ1Dky47' }], [{ text: '👑 Asim Safeer', callback_data: 'owner' }]] };
+  console.log('Promo bot shuru');
+  let offset = 0;
+  while (true) {
+    try {
+      const data = await tg('getUpdates', { offset, timeout: 30 });
+      for (const u of (data.result || [])) {
+        offset = u.update_id + 1;
+        if (u.callback_query) {
+          const cq = u.callback_query;
+          await tg('answerCallbackQuery', { callback_query_id: cq.id });
+          await tg('sendMessage', { chat_id: cq.message.chat.id, text: '👑 Asim Safeer — Founder & CEO, Asim Digital Hub\n🌐 https://asimdigitalhub.github.io/portfolio/\n📱 WhatsApp: 0340 8426817' });
+          continue;
+        }
+        const msg = u.message;
+        if (!msg || !msg.text) continue;
+        await tg('sendMessage', { chat_id: msg.chat.id, text: TEXT, reply_markup: KB });
+      }
+    } catch (e) { console.log('promo bot error', e.message); await new Promise(r => setTimeout(r, 3000)); }
+  }
+}
+startPromoBot();
