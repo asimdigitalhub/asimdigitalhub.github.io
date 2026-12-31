@@ -77,6 +77,7 @@ async function startSession(number) {
         else if (cmd === '.alive') await sock.sendMessage(jid, { text: '✅ Asim Digital Hub Bot chal raha hai.' });
         else if (cmd === '.owner') await sock.sendMessage(jid, { text: '👑 Owner: Asim Safeer\nAsim Digital Hub (SMC-Private) Limited\nWhatsApp: 0340 8426817\nEmail: support@asimdigitalhub.com' });
         else if (cmd === '.price') await sock.sendMessage(jid, { text: PRICES });
+        else if (cmd === '.promotion' || cmd === '.promo') reply = '📢 WHATSAPP CHANNEL PAID PROMOTION\n\nApne business, brand, product ya service ki tashheer karwayein hamaray WhatsApp Channel par!\n\n💰 PROMOTION PACKAGES\n1️⃣ 1 Day — Rs. 1,000\n2️⃣ 2 Days — Rs. 1,800\n3️⃣ 3 Days — Rs. 2,500\n4️⃣ 7 Days — Rs. 5,000\n5️⃣ 15 Days — Rs. 8,000\n6️⃣ 30 Days — Rs. 15,000\n\n✅ Business / Product / Website & App / YouTube / Social Media Page / Online Store Promotion\n\n📌 Advance payment, content aap dein ge, schedule share kiya jayega.\n\n📲 Booking: https://wa.me/923408426817';
         else if (cmd === '.order') await sock.sendMessage(jid, { text: '🛒 Order ke liye WhatsApp karein: https://wa.me/923408426817' });
         else if (cmd.startsWith('.poll ')) {
           const parts = text.slice(6).split('|').map(s => s.trim()).filter(Boolean);
@@ -206,10 +207,10 @@ async function startTelegram() {
         if (u.callback_query) {
           const cq = u.callback_query;
           const cid = cq.message.chat.id;
-          const map = { price: PRICES, order: '🛒 Order ke liye WhatsApp karein: https://wa.me/923408426817', owner: '👑 Owner: Asim Safeer\nAsim Digital Hub (SMC-Private) Limited\nWhatsApp: 0340 8426817\nEmail: support@asimdigitalhub.com', ping: '🏓 Pong! Bot online hai.', books: '📚 Asim Safeer ki Books — bilkul FREE parhein\n\n1️⃣ Online Business\n👉 https://asimdigitalhub.com/book/\n\n2️⃣ Digital Marketing\n👉 https://asimdigitalhub.com/digital-marketing-book/\n\nDono books Urdu mein hain, English edition bhi maujood hai.\n\n— Asim Safeer, Asim Digital Hub' };
+          const map = { price: PRICES, order: '🛒 Order ke liye WhatsApp karein: https://wa.me/923408426817', owner: '👑 Owner: Asim Safeer\nAsim Digital Hub (SMC-Private) Limited\nWhatsApp: 0340 8426817\nEmail: support@asimdigitalhub.com', ping: '🏓 Pong! Bot online hai.', promotion: '📢 WHATSAPP CHANNEL PAID PROMOTION\n\nApne business, brand, product ya service ki tashheer karwayein hamaray WhatsApp Channel par!\n\n💰 PROMOTION PACKAGES\n1️⃣ 1 Day — Rs. 1,000\n2️⃣ 2 Days — Rs. 1,800\n3️⃣ 3 Days — Rs. 2,500\n4️⃣ 7 Days — Rs. 5,000\n5️⃣ 15 Days — Rs. 8,000\n6️⃣ 30 Days — Rs. 15,000\n\n✅ Business / Product / Website & App / YouTube / Social Media Page / Online Store Promotion\n\n📌 Advance payment, content aap dein ge, schedule share kiya jayega.\n\n📲 Booking: https://wa.me/923408426817', books: '📚 Asim Safeer ki Books — bilkul FREE parhein\n\n1️⃣ Online Business\n👉 https://asimdigitalhub.com/book/\n\n2️⃣ Digital Marketing\n👉 https://asimdigitalhub.com/digital-marketing-book/\n\nDono books Urdu mein hain, English edition bhi maujood hai.\n\n— Asim Safeer, Asim Digital Hub' };
           await tg('answerCallbackQuery', { callback_query_id: cq.id });
           if (cq.data === 'checkjoin') {
-            if (await joinedChannel(cq.from.id)) await tg('sendMessage', { chat_id: cid, text: MENU, reply_markup: { inline_keyboard: [[{ text: '💰 Prices', callback_data: 'price' }, { text: '🛒 Order', callback_data: 'order' }], [{ text: '📚 Books', callback_data: 'books' }, { text: '👑 Owner', callback_data: 'owner' }], [{ text: '🌐 Portfolio', url: 'https://asimdigitalhub.github.io/portfolio/' }, { text: '📱 WhatsApp', url: 'https://wa.me/923408426817' }]] } });
+            if (await joinedChannel(cq.from.id)) await tg('sendMessage', { chat_id: cid, text: MENU, reply_markup: { inline_keyboard: [[{ text: '💰 Prices', callback_data: 'price' }, { text: '🛒 Order', callback_data: 'order' }], [{ text: '📚 Books', callback_data: 'books' }, { text: '👑 Owner', callback_data: 'owner' }], [{ text: '📢 Promotion', callback_data: 'promotion' }, { text: '🌐 Portfolio', url: 'https://asimdigitalhub.github.io/portfolio/' }], [{ text: '📱 WhatsApp', url: 'https://wa.me/923408426817' }]] } });
             else await askJoin(cid);
             continue;
           }
@@ -230,6 +231,7 @@ async function startTelegram() {
         else if (cmd === '.owner') reply = '👑 Owner: Asim Safeer\nAsim Digital Hub (SMC-Private) Limited\nWhatsApp: 0340 8426817\nEmail: support@asimdigitalhub.com';
         else if (cmd === '.price') reply = PRICES;
         else if (cmd === '.order') reply = '🛒 Order ke liye WhatsApp karein: https://wa.me/923408426817';
+        else if (cmd === '.promotion' || cmd === '.promo') reply = '📢 WHATSAPP CHANNEL PAID PROMOTION\n\nApne business, brand, product ya service ki tashheer karwayein hamaray WhatsApp Channel par!\n\n💰 PROMOTION PACKAGES\n1️⃣ 1 Day — Rs. 1,000\n2️⃣ 2 Days — Rs. 1,800\n3️⃣ 3 Days — Rs. 2,500\n4️⃣ 7 Days — Rs. 5,000\n5️⃣ 15 Days — Rs. 8,000\n6️⃣ 30 Days — Rs. 15,000\n\n✅ Business / Product / Website & App / YouTube / Social Media Page / Online Store Promotion\n\n📌 Advance payment, content aap dein ge, schedule share kiya jayega.\n\n📲 Booking: https://wa.me/923408426817';
         else if (cmd === '.book' || cmd === '.books') reply = '📚 Asim Safeer ki Books — bilkul FREE parhein\n\n1️⃣ Online Business\n👉 https://asimdigitalhub.com/book/\n\n2️⃣ Digital Marketing\n👉 https://asimdigitalhub.com/digital-marketing-book/\n\nDono books Urdu mein hain, English edition bhi maujood hai.\n\n— Asim Safeer, Asim Digital Hub';
         else if (cmd.startsWith('.poll ')) {
           const parts = text.slice(6).split('|').map(s => s.trim()).filter(Boolean);
@@ -242,7 +244,7 @@ async function startTelegram() {
           if (!r.ok) reply = '❌ Reaction nahi laga: ' + (r.description || '');
         }
         if (reply) {
-          const kb = (cmd === '.start' || cmd === '.menu' || cmd === '.help') ? { inline_keyboard: [[{ text: '💰 Prices', callback_data: 'price' }, { text: '🛒 Order', callback_data: 'order' }], [{ text: '📚 Books', callback_data: 'books' }, { text: '👑 Owner', callback_data: 'owner' }], [{ text: '🌐 Portfolio', url: 'https://asimdigitalhub.github.io/portfolio/' }, { text: '📱 WhatsApp', url: 'https://wa.me/923408426817' }]] } : undefined;
+          const kb = (cmd === '.start' || cmd === '.menu' || cmd === '.help') ? { inline_keyboard: [[{ text: '💰 Prices', callback_data: 'price' }, { text: '🛒 Order', callback_data: 'order' }], [{ text: '📚 Books', callback_data: 'books' }, { text: '👑 Owner', callback_data: 'owner' }], [{ text: '📢 Promotion', callback_data: 'promotion' }, { text: '🌐 Portfolio', url: 'https://asimdigitalhub.github.io/portfolio/' }], [{ text: '📱 WhatsApp', url: 'https://wa.me/923408426817' }]] } : undefined;
           await tg('sendMessage', { chat_id: chatId, text: reply, reply_markup: kb });
         }
       }
