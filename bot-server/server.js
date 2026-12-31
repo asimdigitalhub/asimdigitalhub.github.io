@@ -250,3 +250,38 @@ async function startTelegram() {
   }
 }
 startTelegram();
+
+// ---- Books bot (Digital Marketing / Online Business) ----
+async function startBooksBot() {
+  const fs = require('fs');
+  let token = '';
+  try { if (fs.existsSync('./books-token.txt')) token = fs.readFileSync('./books-token.txt', 'utf8').trim(); } catch (e) {}
+  if (!token) { console.log('Books bot token nahi, band'); return; }
+  const api = 'https://api.telegram.org/bot' + token;
+  async function tg(method, body) {
+    const r = await fetch(api + '/' + method, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) });
+    return r.json();
+  }
+  const WELCOME = '📚 Khush Aamdeed!\n\nMain Asim Safeer ki books ka bot hoon. Dono books bilkul FREE parhein — Urdu mein, English edition bhi maujood hai.\n\nNeeche button dabayein 👇';
+  const KB = { inline_keyboard: [[{ text: '📘 Digital Marketing Book', url: 'https://asimdigitalhub.com/digital-marketing-book/' }], [{ text: '📗 Online Business Book', url: 'https://asimdigitalhub.com/book/' }], [{ text: '📢 Channel Join Karein', url: 'https://t.me/AsimDigitalHub' }], [{ text: '👑 Author: Asim Safeer', callback_data: 'author' }]] };
+  console.log('Books bot shuru');
+  let offset = 0;
+  while (true) {
+    try {
+      const data = await tg('getUpdates', { offset, timeout: 30 });
+      for (const u of (data.result || [])) {
+        offset = u.update_id + 1;
+        if (u.callback_query) {
+          const cq = u.callback_query;
+          await tg('answerCallbackQuery', { callback_query_id: cq.id });
+          await tg('sendMessage', { chat_id: cq.message.chat.id, text: '👑 Asim Safeer — Founder & CEO, Asim Digital Hub\n🌐 https://asimdigitalhub.github.io/portfolio/\n📱 WhatsApp: 0340 8426817' });
+          continue;
+        }
+        const msg = u.message;
+        if (!msg || !msg.text) continue;
+        await tg('sendMessage', { chat_id: msg.chat.id, text: WELCOME, reply_markup: KB });
+      }
+    } catch (e) { console.log('books bot error', e.message); await new Promise(r => setTimeout(r, 3000)); }
+  }
+}
+startBooksBot();
