@@ -206,10 +206,10 @@ async function startTelegram() {
         if (u.callback_query) {
           const cq = u.callback_query;
           const cid = cq.message.chat.id;
-          const map = { price: PRICES, order: '🛒 Order ke liye WhatsApp karein: https://wa.me/923408426817', owner: '👑 Owner: Asim Safeer\nAsim Digital Hub (SMC-Private) Limited\nWhatsApp: 0340 8426817\nEmail: support@asimdigitalhub.com', ping: '🏓 Pong! Bot online hai.' };
+          const map = { price: PRICES, order: '🛒 Order ke liye WhatsApp karein: https://wa.me/923408426817', owner: '👑 Owner: Asim Safeer\nAsim Digital Hub (SMC-Private) Limited\nWhatsApp: 0340 8426817\nEmail: support@asimdigitalhub.com', ping: '🏓 Pong! Bot online hai.', books: '📚 Asim Safeer ki Books — bilkul FREE parhein\n\n1️⃣ Online Business\n👉 https://asimdigitalhub.com/book/\n\n2️⃣ Digital Marketing\n👉 https://asimdigitalhub.com/digital-marketing-book/\n\nDono books Urdu mein hain, English edition bhi maujood hai.\n\n— Asim Safeer, Asim Digital Hub' };
           await tg('answerCallbackQuery', { callback_query_id: cq.id });
           if (cq.data === 'checkjoin') {
-            if (await joinedChannel(cq.from.id)) await tg('sendMessage', { chat_id: cid, text: MENU, reply_markup: { inline_keyboard: [[{ text: '💰 Prices', callback_data: 'price' }, { text: '🛒 Order', callback_data: 'order' }], [{ text: '👑 Owner', callback_data: 'owner' }, { text: '🏓 Ping', callback_data: 'ping' }], [{ text: '🌐 Portfolio', url: 'https://asimdigitalhub.github.io/portfolio/' }, { text: '📱 WhatsApp', url: 'https://wa.me/923408426817' }]] } });
+            if (await joinedChannel(cq.from.id)) await tg('sendMessage', { chat_id: cid, text: MENU, reply_markup: { inline_keyboard: [[{ text: '💰 Prices', callback_data: 'price' }, { text: '🛒 Order', callback_data: 'order' }], [{ text: '📚 Books', callback_data: 'books' }, { text: '👑 Owner', callback_data: 'owner' }], [{ text: '🌐 Portfolio', url: 'https://asimdigitalhub.github.io/portfolio/' }, { text: '📱 WhatsApp', url: 'https://wa.me/923408426817' }]] } });
             else await askJoin(cid);
             continue;
           }
@@ -230,6 +230,7 @@ async function startTelegram() {
         else if (cmd === '.owner') reply = '👑 Owner: Asim Safeer\nAsim Digital Hub (SMC-Private) Limited\nWhatsApp: 0340 8426817\nEmail: support@asimdigitalhub.com';
         else if (cmd === '.price') reply = PRICES;
         else if (cmd === '.order') reply = '🛒 Order ke liye WhatsApp karein: https://wa.me/923408426817';
+        else if (cmd === '.book' || cmd === '.books') reply = '📚 Asim Safeer ki Books — bilkul FREE parhein\n\n1️⃣ Online Business\n👉 https://asimdigitalhub.com/book/\n\n2️⃣ Digital Marketing\n👉 https://asimdigitalhub.com/digital-marketing-book/\n\nDono books Urdu mein hain, English edition bhi maujood hai.\n\n— Asim Safeer, Asim Digital Hub';
         else if (cmd.startsWith('.poll ')) {
           const parts = text.slice(6).split('|').map(s => s.trim()).filter(Boolean);
           if (parts.length >= 3) await tg('sendPoll', { chat_id: chatId, question: parts[0], options: parts.slice(1).map(o => ({ text: o })) });
@@ -241,7 +242,7 @@ async function startTelegram() {
           if (!r.ok) reply = '❌ Reaction nahi laga: ' + (r.description || '');
         }
         if (reply) {
-          const kb = (cmd === '.start' || cmd === '.menu' || cmd === '.help') ? { inline_keyboard: [[{ text: '💰 Prices', callback_data: 'price' }, { text: '🛒 Order', callback_data: 'order' }], [{ text: '👑 Owner', callback_data: 'owner' }, { text: '🏓 Ping', callback_data: 'ping' }], [{ text: '🌐 Portfolio', url: 'https://asimdigitalhub.github.io/portfolio/' }, { text: '📱 WhatsApp', url: 'https://wa.me/923408426817' }]] } : undefined;
+          const kb = (cmd === '.start' || cmd === '.menu' || cmd === '.help') ? { inline_keyboard: [[{ text: '💰 Prices', callback_data: 'price' }, { text: '🛒 Order', callback_data: 'order' }], [{ text: '📚 Books', callback_data: 'books' }, { text: '👑 Owner', callback_data: 'owner' }], [{ text: '🌐 Portfolio', url: 'https://asimdigitalhub.github.io/portfolio/' }, { text: '📱 WhatsApp', url: 'https://wa.me/923408426817' }]] } : undefined;
           await tg('sendMessage', { chat_id: chatId, text: reply, reply_markup: kb });
         }
       }
