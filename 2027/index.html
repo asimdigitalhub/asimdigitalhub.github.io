@@ -30,12 +30,14 @@ h1{text-align:center;font-size:2.5rem;line-height:1.1}
 .phead .r{color:var(--tan);letter-spacing:1px}
 .scene{position:relative;height:300px}
 .sparkle{position:absolute;color:var(--gold);opacity:.8}
-.mallet{position:absolute;left:6%;top:86px;font-size:64px;transform:rotate(-18deg);transition:transform .45s ease;z-index:3}
-.mallet.hit{transform:rotate(38deg) translate(26px,10px)}
-.plank{position:absolute;left:4%;top:196px;width:44%;height:20px;background:linear-gradient(180deg,var(--plank),#8a6d3b);border-radius:10px;box-shadow:0 6px 0 rgba(0,0,0,.45)}
+.mallet{position:absolute;left:2%;top:52px;width:170px;height:170px;z-index:3;transform-origin:88% 12%;transform:rotate(24deg);pointer-events:none}
+.mallet.windup{transition:transform .55s cubic-bezier(.3,1.6,.5,1);transform:rotate(58deg)}
+.mallet.hit{transition:transform .16s cubic-bezier(.7,0,1,1);transform:rotate(-32deg)}
+.mallet.follow{transition:transform .5s ease-out;transform:rotate(-52deg)}
+.plank{position:absolute;left:4%;top:212px;width:44%;height:20px;background:linear-gradient(180deg,var(--plank),#8a6d3b);border-radius:10px;box-shadow:0 6px 0 rgba(0,0,0,.45)}
 .plank:before,.plank:after{content:"";position:absolute;top:7px;width:6px;height:6px;border-radius:50%;background:#4a3a24}
 .plank:before{left:12px}.plank:after{right:12px}
-.ball{position:absolute;left:36%;top:150px;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffb199,#f0522a 65%,#c22e12);display:grid;place-items:center;font-weight:900;font-size:.82rem;box-shadow:0 0 26px rgba(240,82,42,.85);z-index:4;transition:none}
+.ball{position:absolute;left:33%;top:158px;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffb199,#f0522a 65%,#c22e12);display:grid;place-items:center;font-weight:900;font-size:.82rem;box-shadow:0 0 26px rgba(240,82,42,.85);z-index:4;transition:none}
 .melabel{position:absolute;left:44%;top:112px;color:var(--gold);font-style:italic;font-weight:800;transform:rotate(-4deg);font-size:1.02rem;text-shadow:0 2px 8px #000}
 .arc{position:absolute;inset:0;width:100%;height:100%}
 .slots{display:grid;grid-template-columns:repeat(6,1fr);gap:0;background:linear-gradient(180deg,var(--plank),#8a6d3b);padding:8px;border-radius:14px;margin-top:4px}
@@ -77,7 +79,12 @@ h1{text-align:center;font-size:2.5rem;line-height:1.1}
 <span class="sparkle" style="left:8%;top:26px">✦</span><span class="sparkle" style="left:4%;top:130px">✦</span>
 <span class="sparkle" style="right:10%;top:60px">✦</span><span class="sparkle" style="right:22%;top:190px">✦</span>
 <svg class="arc" viewBox="0 0 500 300" preserveAspectRatio="none"><path d="M 205 165 Q 330 30 430 235" fill="none" stroke="#c9b18a" stroke-width="4" stroke-linecap="round" stroke-dasharray="0.1 14"/></svg>
-<div class="mallet" id="mallet">🏌️</div>
+<div class="mallet" id="mallet"><svg viewBox="0 0 170 170" width="170" height="170">
+<rect x="118" y="6" width="11" height="118" rx="5" transform="rotate(38 123 65)" fill="#c99a5b" stroke="#8a6d3b" stroke-width="2"/>
+<rect x="52" y="112" width="86" height="30" rx="15" fill="#f3e5c8" stroke="#8a6d3b" stroke-width="3"/>
+<rect x="74" y="112" width="10" height="30" fill="#b07a3f"/>
+<rect x="108" y="112" width="10" height="30" fill="#b07a3f"/>
+</svg></div>
 <div class="plank"></div>
 <div class="ball" id="ball">2027</div>
 <div class="melabel" id="meLabel">Me in 2027 😂💍</div>
@@ -133,8 +140,9 @@ function swing(){
  document.querySelectorAll('.slot').forEach(s=>s.classList.remove('win'));
  const idx=Math.floor(Math.random()*results.length);
  const mallet=$('mallet'),ball=$('ball'),scene=$('scene'),slot=$('slot'+idx);
- mallet.classList.add('hit');beep(220);
- setTimeout(()=>{
+ mallet.classList.remove('hit','follow');mallet.classList.add('windup');
+ setTimeout(()=>{mallet.classList.remove('windup');mallet.classList.add('hit');beep(180);},560);
+ setTimeout(()=>{mallet.classList.add('follow');
   beep(520);
   const sr=scene.getBoundingClientRect(),br=ball.getBoundingClientRect(),tr=slot.getBoundingClientRect();
   const x0=br.left-sr.left,y0=br.top-sr.top,x1=tr.left-sr.left+tr.width/2-26,y1=sr.height-6;
@@ -144,7 +152,7 @@ function swing(){
    if(p<1)requestAnimationFrame(step);else{slot.classList.add('win');beep(880);if(fx&&navigator.vibrate)navigator.vibrate(120);
     setTimeout(()=>showResult(idx),650);}}
   requestAnimationFrame(step);
- },430);
+ },740);
 }
 function showResult(idx){const r=results[idx];
  $('mEmoji').textContent=r.e;$('mTitle').textContent=r.t;$('mDesc').textContent=r.d;$('copyMsg').textContent='';
@@ -152,7 +160,7 @@ function showResult(idx){const r=results[idx];
  $('modal').style.display='block';}
 function reset(){busy=false;$('modal').style.display='none';$('ready').textContent=urdu?'سوئنگ کے لیے تیار':'READY TO SWING';
  const btn=$('swingBtn');btn.disabled=false;btn.innerHTML=(urdu?'🏌️ سوئنگ!':'🏌️ SWING!')+' <span style="float:right">↗</span>';
- $('mallet').classList.remove('hit');const ball=$('ball');ball.style.left='36%';ball.style.top='150px';ball.style.transform='';
+ $('mallet').classList.remove('hit','windup','follow');const ball=$('ball');ball.style.left='33%';ball.style.top='158px';ball.style.transform='';
  document.querySelectorAll('.slot').forEach(s=>s.classList.remove('win'));}
 $('panel').addEventListener('click',swing);
 $('swingBtn').addEventListener('click',swing);
