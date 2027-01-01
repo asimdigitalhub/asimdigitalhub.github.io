@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Digital Business Card Maker — Asim Digital Hub</title>
+<meta name="description" content="Apna digital business card khud banayein: photo, WhatsApp, call, email, social links, Save Contact, QR code. By Asim Safeer, Asim Digital Hub.">
+<meta property="og:title" content="Digital Business Card Maker — Asim Digital Hub">
+<meta property="og:image" content="https://asimdigitalhub.com/assets/asim.jpg">
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:#070d1a;color:#e8edf5;min-height:100vh}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 50px}
+h1{text-align:center;font-size:1.8rem}.sub{text-align:center;color:#9fb0c9;margin:6px 0 20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.panel{background:#101a2e;border:1px solid #22345a;border-radius:18px;padding:18px}
+label{display:block;font-size:.82rem;color:#9fb0c9;margin:12px 0 4px;font-weight:700}
+input,textarea,select{width:100%;background:#0a1222;border:1px solid #2a3d66;color:#fff;border-radius:10px;padding:11px;font-size:.95rem}
+.colors{display:flex;gap:8px;margin-top:6px}.colors button{width:38px;height:38px;border-radius:50%;border:3px solid transparent;cursor:pointer}
+.colors button.sel{border-color:#fff}
+.btn{display:block;width:100%;text-align:center;border:none;cursor:pointer;font-weight:800;padding:14px;border-radius:13px;margin-top:14px;font-size:1rem;text-decoration:none}
+.green{background:#22c55e;color:#04150a}.gold{background:linear-gradient(180deg,#ffd9a0,#f7b955);color:#241a05}
+.dark{background:#171310;color:#fff;border:1px solid #4a3a24}
+.card{background:linear-gradient(180deg,#0d1b33,#081426);border:1px solid #22345a;border-radius:26px;padding:28px 20px;text-align:center;position:sticky;top:16px}
+.card img.dp{width:118px;height:118px;border-radius:50%;object-fit:cover;border:3px solid var(--ac,#22c55e)}
+.card h2{font-size:1.7rem;margin-top:12px}.card .role{color:#9fb0c9}
+.icons{display:flex;justify-content:center;gap:12px;margin:18px 0}
+.icons a{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:1.35rem;text-decoration:none;background:#16263f;border:1px solid #2a3d66}
+.about{background:#101f38;border-radius:16px;padding:16px;text-align:left;color:#d7e2f2;line-height:1.55}
+#qr{display:grid;place-items:center;margin:16px auto 4px;background:#fff;padding:10px;border-radius:14px;width:fit-content}
+.small{color:#8b96ad;font-size:.82rem;text-align:center;margin-top:14px;line-height:1.7}
+.small a{color:#e8c476}
+</style></head><body>
+<div class="wrap">
+<h1>💳 Digital Business Card Maker</h1>
+<p class="sub">Apna digital card khud banayein — photo, links, QR code, Save Contact sab ke saath.<br>by Asim Safeer · Asim Digital Hub</p>
+<div class="grid">
+<div class="panel" id="editor">
+<label>Naam *</label><input id="f_name" value="Asim Safeer">
+<label>Kaam / Title</label><input id="f_role" value="Founder & CEO — Asim Digital Hub">
+<label>Profile Photo (link ya upload)</label><input id="f_photo" value="https://asimdigitalhub.com/assets/asim.jpg">
+<input type="file" id="f_file" accept="image/*" style="margin-top:6px">
+<label>WhatsApp Number</label><input id="f_wa" value="923408426817">
+<label>Call Number</label><input id="f_call" value="+923408426817">
+<label>Email</label><input id="f_email" value="support@asimdigitalhub.com">
+<label>Instagram Link</label><input id="f_ig" value="https://www.instagram.com/asimdigital.hub/">
+<label>YouTube Link</label><input id="f_yt" value="https://www.youtube.com/@asimdigitalhub">
+<label>Website / Portfolio Link</label><input id="f_web" value="https://asimdigitalhub.github.io/portfolio/">
+<label>About</label><textarea id="f_about" rows="3">Building Digital Solutions That Grow Your Business — Digital Invitation Cards, Websites, Apps, SEO aur Digital Marketing.</textarea>
+<label>Card Color</label>
+<div class="colors" id="colors"></div>
+<button class="btn gold" id="makeLink">🔗 Mera Card Link Banao</button>
+<button class="btn dark" id="copyLink">📋 Link Copy Karo</button>
+<p class="small" id="msg"></p>
+</div>
+<div>
+<div class="card" id="card">
+<img class="dp" id="c_photo" src="https://asimdigitalhub.com/assets/asim.jpg" alt="Profile photo">
+<h2 id="c_name">Asim Safeer</h2><p class="role" id="c_role">Founder & CEO — Asim Digital Hub</p>
+<div class="icons">
+<a id="c_call" href="tel:+923408426817" title="Call">📞</a>
+<a id="c_wa" href="https://wa.me/923408426817" title="WhatsApp">💬</a>
+<a id="c_email" href="mailto:support@asimdigitalhub.com" title="Email">✉️</a>
+<a id="c_ig" href="#" title="Instagram">📸</a>
+<a id="c_yt" href="#" title="YouTube">▶️</a>
+<a id="c_web" href="#" title="Website">🌐</a>
+</div>
+<button class="btn green" id="saveContact">Save Contact</button>
+<button class="btn dark" id="shareCard">Share Profile</button>
+<div class="about" id="c_about"></div>
+<div id="qr"></div>
+<p class="small">Scan to connect</p>
+</div>
+<p class="small">NFC card mein yehi card link likhein — phone touch karte hi ye card khul jayega.<br>
+<a href="https://whatsapp.com/channel/0029Vb98GARGU3BLRJ1Dky47">📢 WhatsApp Channel</a> ·
+<a href="https://asimdigitalhub.github.io/portfolio/">Portfolio</a> ·
+<a href="https://wa.me/923408426817">WhatsApp 0340 8426817</a><br>
+ASIM DIGITAL HUB (SMC-PRIVATE) LIMITED · SECP &amp; FBR Registered</p>
+</div>
+</div></div>
+<script>
+const $=id=>document.getElementById(id);
+const fields=['name','role','photo','wa','call','email','ig','yt','web','about'];
+let accent='#22c55e';
+const palette=['#22c55e','#d4af37','#38bdf8','#f472b6','#a78bfa','#fb923c'];
+$('colors').innerHTML=palette.map(c=>`<button data-c="${c}" style="background:${c}" class="${c===accent?'sel':''}"></button>`).join('');
+document.querySelectorAll('#colors button').forEach(b=>b.onclick=()=>{accent=b.dataset.c;document.querySelectorAll('#colors button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');render();});
+function data(){const d={ac:accent};fields.forEach(f=>d[f]=$('f_'+f).value.trim());return d;}
+function cardUrl(){const d=data();const q=new URLSearchParams();Object.entries(d).forEach(([k,v])=>{if(v)q.set(k,v);});
+ return location.origin+location.pathname+'?'+q.toString();}
+function render(){const d=data();
+ $('c_name').textContent=d.name||'Your Name';$('c_role').textContent=d.role;
+ if(d.photo&&!d.photo.startsWith('data:'))$('c_photo').src=d.photo;
+ $('c_call').href='tel:'+d.call;$('c_wa').href='https://wa.me/'+d.wa.replace(/\D/g,'');
+ $('c_email').href='mailto:'+d.email;$('c_ig').href=d.ig||'#';$('c_yt').href=d.yt||'#';$('c_web').href=d.web||'#';
+ $('c_about').textContent=d.about;
+ document.getElementById('card').style.setProperty('--ac',accent);
+ $('qr').innerHTML='';try{new QRCode($('qr'),{text:cardUrl(),width:150,height:150});}catch(e){}
+ localStorage.setItem('adh-card',JSON.stringify(d));}
+fields.forEach(f=>$('f_'+f).addEventListener('input',render));
+$('f_file').addEventListener('change',e=>{const file=e.target.files[0];if(!file)return;const r=new FileReader();
+ r.onload=()=>{$('c_photo').src=r.result;$('msg').textContent='Photo lag gayi (sirf is phone par dikhegi, link mein photo ka link use karein).';};r.readAsDataURL(file);});
+$('makeLink').onclick=()=>{history.replaceState(null,'',cardUrl());render();$('msg').textContent='✅ Aap ka card link tayyar hai — upar address bar wala link hi aap ka card hai. Copy kar ke share karein ya NFC card mein likhein.';};
+$('copyLink').onclick=async()=>{try{await navigator.clipboard.writeText(cardUrl());$('msg').textContent='✅ Link copy ho gaya!';}catch(e){$('msg').textContent=cardUrl();}};
+$('saveContact').onclick=()=>{const d=data();
+ const vcf=['BEGIN:VCARD','VERSION:3.0','FN:'+d.name,'TITLE:'+d.role,'TEL;TYPE=CELL:'+d.call,'EMAIL:'+d.email,'URL:'+d.web,'END:VCARD'].join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([vcf],{type:'text/vcard'}));a.download=d.name.replace(/\s+/g,'-')+'.vcf';a.click();};
+$('shareCard').onclick=async()=>{const url=cardUrl();
+ if(navigator.share){try{await navigator.share({title:data().name+' — Digital Card',url});}catch(e){}}
+ else{try{await navigator.clipboard.writeText(url);$('msg').textContent='✅ Link copy ho gaya!';}catch(e){}}};
+// load from URL or saved
+(function(){const q=new URLSearchParams(location.search);let d=null;
+ if(q.has('name')){d={};q.forEach((v,k)=>d[k]=v);}
+ else{try{d=JSON.parse(localStorage.getItem('adh-card')||'null');}catch(e){}}
+ if(d){fields.forEach(f=>{if(d[f])$('f_'+f).value=d[f];});if(d.ac)accent=d.ac;}
+ render();})();
+</script></body></html>
