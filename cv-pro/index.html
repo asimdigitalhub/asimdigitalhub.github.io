@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ASIM CV PRO — CV Builder & Portfolio Website | Asim Digital Hub</title>
+<meta name="description" content="ASIM CV PRO: professional CV banayein, templates chunein, PDF download karein aur personal portfolio website bhi banayein. By Asim Safeer, Asim Digital Hub.">
+<meta property="og:title" content="ASIM CV PRO — CV Builder & Portfolio">
+<meta property="og:image" content="https://asimdigitalhub.com/assets/asim.jpg">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:#0b1220;color:#e8edf5;overflow-x:hidden}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:#0e1830;border-bottom:1px solid #22345a;flex-wrap:wrap;gap:10px}
+.logo{font-weight:900;font-size:1.25rem}.logo span{color:#d4af37}
+.nav{display:flex;gap:8px;flex-wrap:wrap}
+.nav button{background:#16263f;border:1px solid #2a3d66;color:#dbe6f5;padding:9px 14px;border-radius:10px;font-weight:700;cursor:pointer}
+.nav button.sel{background:#2563eb;color:#fff}
+.wrap{max-width:1150px;margin:0 auto;padding:20px 16px 50px}
+h1{font-size:1.9rem}.sub{color:#9fb0c9;margin:6px 0 18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:16px 0}
+.card{background:#101a2e;border:1px solid #22345a;border-radius:16px;padding:18px;cursor:pointer}
+.card:hover{border-color:#d4af37}.card .ic{font-size:1.8rem}.card h3{margin:8px 0 4px}.card p{color:#9fb0c9;font-size:.9rem}
+.grid{display:grid;grid-template-columns:380px 1fr;gap:20px}@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.panel{background:#101a2e;border:1px solid #22345a;border-radius:16px;padding:18px}
+label{display:block;font-size:.8rem;color:#9fb0c9;font-weight:700;margin:11px 0 4px}
+input,textarea{width:100%;background:#0a1222;border:1px solid #2a3d66;color:#fff;border-radius:10px;padding:10px}
+.btn{display:block;width:100%;text-align:center;border:none;cursor:pointer;font-weight:800;padding:14px;border-radius:12px;margin-top:14px;text-decoration:none}
+.blue{background:#2563eb;color:#fff}.gold{background:linear-gradient(180deg,#ffd9a0,#f7b955);color:#241a05}.green{background:#22c55e;color:#04150a}
+.templates{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.tpl{border:2px solid #2a3d66;border-radius:12px;padding:14px;cursor:pointer;background:#0a1222;text-align:center}
+.tpl.sel{border-color:#d4af37}
+.cv{background:#fff;color:#111;border-radius:6px;padding:34px 36px;min-height:760px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.cv h2{font-size:2rem;letter-spacing:1px;text-transform:uppercase}
+.cv .role{font-weight:700;margin:4px 0 14px}
+.cv h4{letter-spacing:2px;margin:20px 0 8px;border-bottom:2px solid #111;padding-bottom:5px}
+.cv p,.cv li{font-size:.92rem;line-height:1.55;color:#333}
+.cv ul{padding-left:18px}
+.cv .cols{display:grid;grid-template-columns:1fr 1.4fr;gap:26px}
+.cv.t2 .head{background:#111;color:#fff;margin:-34px -36px 20px;padding:30px 36px}
+.cv.t2 h4{border-color:#d4af37;color:#8a6d1f}
+.portfolio{background:#f6f1ea;color:#16130f;border-radius:22px;padding:36px;min-height:520px}
+.portfolio h2{font-size:3rem;line-height:1.05}
+.portfolio img{width:100%;max-width:300px;border-radius:18px;float:right;margin:0 0 16px 20px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.plan{background:#101a2e;border:1px solid #22345a;border-radius:16px;padding:22px;text-align:center}
+.plan .price{font-size:1.8rem;font-weight:900;color:#d4af37;margin:10px 0}
+table{width:100%;border-collapse:collapse}td,th{padding:11px;border-bottom:1px solid #22345a;text-align:left;font-size:.92rem}
+.hidden{display:none}
+footer{text-align:center;color:#8b96ad;padding:24px;font-size:.88rem}footer a{color:#d4af37}
+@media print{body>*{display:none!important}#printArea{display:block!important}.cv{box-shadow:none;min-height:auto}}
+#printArea{display:none}
+</style></head><body>
+<div class="top"><div class="logo">ASIM <span>CV PRO</span></div>
+<div class="nav">
+<button data-view="dash" class="sel">Dashboard</button><button data-view="builder">CV Builder</button>
+<button data-view="templates">Templates</button><button data-view="portfolio">Portfolio</button>
+<button data-view="plans">Plans</button><button data-view="admin">Admin</button>
+</div></div>
+
+<div class="wrap">
+<section id="view-dash">
+<h1>Hello, Asim! 👋</h1><p class="sub">What do you want to create today? Ek hi account se CV bhi, Portfolio Website bhi.</p>
+<div class="cards">
+<div class="card" onclick="show('builder')"><div class="ic">📄</div><h3>Resume / CV</h3><p>Create from scratch, professional templates ke saath</p></div>
+<div class="card" onclick="show('builder')"><div class="ic">✉️</div><h3>Cover Letter</h3><p>Job application ke liye cover letter</p></div>
+<div class="card" onclick="show('portfolio')"><div class="ic">🌐</div><h3>Portfolio Website</h3><p>Apni personal website, ek click mein</p></div>
+<div class="card" onclick="show('templates')"><div class="ic">🎨</div><h3>Template Gallery</h3><p>Professional CV aur portfolio designs</p></div>
+</div>
+<h1 style="font-size:1.4rem;margin-top:10px">Your Documents</h1>
+<div class="cards">
+<div class="card" onclick="show('builder')"><div class="ic">📄</div><h3>My Resume</h3><p>Last updated: today · Professional</p></div>
+<div class="card" onclick="show('portfolio')"><div class="ic">🌐</div><h3>My Portfolio</h3><p>asimdigitalhub.github.io/portfolio</p></div>
+<div class="card" onclick="show('plans')"><div class="ic">⭐</div><h3>Premium Plans</h3><p>Free aur Premium features dekhein</p></div>
+</div>
+</section>
+
+<section id="view-builder" class="hidden">
+<h1>CV Builder</h1><p class="sub">Details likhein, CV saath saath banta jayega. Phir PDF download karein.</p>
+<div class="grid">
+<div class="panel">
+<label>Full Name</label><input id="f_name" value="Asim Safeer">
+<label>Job Title</label><input id="f_role" value="Founder & CEO — Asim Digital Hub">
+<label>Phone</label><input id="f_phone" value="+92 340 8426817">
+<label>Email</label><input id="f_email" value="support@asimdigitalhub.com">
+<label>City</label><input id="f_city" value="Islamabad, Pakistan">
+<label>About Me</label><textarea id="f_about" rows="3">Digital solutions expert — websites, Android apps, SEO, digital marketing aur AI tools. Building Digital Solutions That Grow Your Business.</textarea>
+<label>Experience (har line ek job)</label><textarea id="f_exp" rows="4">Founder & CEO — Asim Digital Hub (2021–Present)
+Digital Marketing Trainer — Online Business Academy
+Website & App Developer — Freelance</textarea>
+<label>Education (har line ek)</label><textarea id="f_edu" rows="3">Digital Marketing Certification
+Web Development Diploma</textarea>
+<label>Skills (comma se alag)</label><input id="f_skills" value="SEO, Digital Marketing, Web Development, Android Apps, AI Tools">
+<label>Template</label>
+<div class="templates">
+<div class="tpl sel" data-t="t1">⬜<br><b>Classic Black</b></div>
+<div class="tpl" data-t="t2">⬛<br><b>Royal Gold</b></div>
+</div>
+<button class="btn blue" id="dlPdf">⬇️ Download CV (PDF)</button>
+<a class="btn green" href="https://wa.me/923408426817?text=Assalamualaikum!%20Mujhe%20ASIM%20CV%20PRO%20se%20professional%20CV%20banwana%20hai.">📲 Professional CV Order — WhatsApp</a>
+</div>
+<div class="cv" id="cvPreview"></div>
+</div>
+</section>
+
+<section id="view-templates" class="hidden">
+<h1>Template Gallery</h1><p class="sub">Template chunein, phir CV Builder mein apni details likhein.</p>
+<div class="cards">
+<div class="card" onclick="pickTpl('t1')"><div class="ic">⬜</div><h3>Classic Black</h3><p>Saaf, professional, har job ke liye</p></div>
+<div class="card" onclick="pickTpl('t2')"><div class="ic">⬛</div><h3>Royal Gold</h3><p>Dark header, gold lines — VIP look</p></div>
+<div class="card" onclick="show('portfolio')"><div class="ic">🌐</div><h3>Portfolio Website</h3><p>Personal website template</p></div>
+</div>
+</section>
+
+<section id="view-portfolio" class="hidden">
+<h1>Portfolio Website</h1><p class="sub">Aap ki details se portfolio preview — live website ke liye order karein.</p>
+<div class="portfolio" id="pfPreview"></div>
+<a class="btn gold" href="https://wa.me/923408426817?text=Assalamualaikum!%20Mujhe%20apni%20portfolio%20website%20banwani%20hai.">🌐 Meri Portfolio Website Banao — WhatsApp</a>
+</section>
+
+<section id="view-plans" class="hidden">
+<h1>Free & Premium Plans</h1><p class="sub">Shuruaat free, professional kaam ke liye premium.</p>
+<div class="plans">
+<div class="plan"><h3>FREE</h3><div class="price">Rs 0</div><p>1 CV template<br>PDF download<br>Portfolio preview</p><button class="btn blue" onclick="show('builder')">Start Free</button></div>
+<div class="plan" style="border-color:#d4af37"><h3>⭐ PREMIUM</h3><div class="price">Order par</div><p>Saray templates<br>Professional CV design<br>Live portfolio website<br>WhatsApp support</p><a class="btn gold" href="https://wa.me/923408426817?text=Assalamualaikum!%20ASIM%20CV%20PRO%20Premium%20ki%20details%20chahiye.">WhatsApp par Order</a></div>
+</div>
+</section>
+
+<section id="view-admin" class="hidden">
+<h1>Admin Dashboard</h1><p class="sub">Platform overview — Asim Digital Hub</p>
+<div class="panel"><table>
+<tr><th>Section</th><th>Status</th></tr>
+<tr><td>Users Management</td><td>WhatsApp orders se manage</td></tr>
+<tr><td>CV Templates</td><td>2 live (Classic Black, Royal Gold)</td></tr>
+<tr><td>Portfolio Templates</td><td>1 live</td></tr>
+<tr><td>Free & Premium Plans</td><td>Live</td></tr>
+<tr><td>Payments / Orders</td><td>WhatsApp 0340 8426817 · Raast/Easypaisa</td></tr>
+<tr><td>Website Analytics</td><td>Channel: 23,765 followers</td></tr>
+<tr><td>Content Management</td><td>Asim Safeer</td></tr>
+</table></div>
+</section>
+</div>
+<footer>ASIM CV PRO by <a href="https://asimdigitalhub.github.io/portfolio/">Asim Safeer</a> · ASIM DIGITAL HUB (SMC-PRIVATE) LIMITED · SECP &amp; FBR Registered<br>
+<a href="https://whatsapp.com/channel/0029Vb98GARGU3BLRJ1Dky47">📢 WhatsApp Channel</a> · WhatsApp <a href="https://wa.me/923408426817">0340 8426817</a></footer>
+<div id="printArea"></div>
+<script>
+const $=id=>document.getElementById(id);let tpl='t1';
+function show(v){['dash','builder','templates','portfolio','plans','admin'].forEach(x=>$('view-'+x).classList.toggle('hidden',x!==v));
+document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('sel',b.dataset.view===v));window.scrollTo(0,0);render();}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>show(b.dataset.view));
+function pickTpl(t){tpl=t;document.querySelectorAll('.tpl').forEach(x=>x.classList.toggle('sel',x.dataset.t===t));show('builder');}
+document.querySelectorAll('.tpl').forEach(x=>x.onclick=()=>pickTpl(x.dataset.t));
+function lines(id){return $(id).value.split('\n').filter(x=>x.trim()).map(x=>'<li>'+x+'</li>').join('');}
+function render(){
+ const name=$('f_name').value,role=$('f_role').value;
+ $('cvPreview').className='cv '+tpl;
+ $('cvPreview').innerHTML=`<div class="head"><h2>${name}</h2><p class="role">■ ${role}</p>
+ <p>📍 ${$('f_city').value} &nbsp;·&nbsp; 📞 ${$('f_phone').value} &nbsp;·&nbsp; ✉️ ${$('f_email').value}</p></div>
+ <h4>ABOUT ME</h4><p>${$('f_about').value}</p>
+ <div class="cols"><div><h4>EDUCATION</h4><ul>${lines('f_edu')}</ul>
+ <h4>SKILLS</h4><ul>${$('f_skills').value.split(',').map(s=>'<li>'+s.trim()+'</li>').join('')}</ul></div>
+ <div><h4>JOB EXPERIENCE</h4><ul>${lines('f_exp')}</ul></div></div>`;
+ $('pfPreview').innerHTML=`<img src="https://asimdigitalhub.com/assets/asim.jpg" alt="Profile">
+ <p style="color:#8a7a5f;font-weight:700">About</p><h2>Hi, I'm ${name.split(' ')[0]}</h2>
+ <p style="margin:16px 0;line-height:1.7">${$('f_about').value}</p>
+ <p><b>${role}</b><br>📍 ${$('f_city').value} · 📞 ${$('f_phone').value}</p>
+ <h3 style="margin-top:26px">Timeline</h3><ul style="padding-left:18px;line-height:1.9">${lines('f_exp')}</ul>`;
+ localStorage.setItem('asim-cv-pro',JSON.stringify({name,role,phone:$('f_phone').value,email:$('f_email').value,city:$('f_city').value,about:$('f_about').value,exp:$('f_exp').value,edu:$('f_edu').value,skills:$('f_skills').value,tpl}));
+}
+['name','role','phone','email','city','about','exp','edu','skills'].forEach(f=>$('f_'+f).addEventListener('input',render));
+$('dlPdf').onclick=()=>{$('printArea').innerHTML=$('cvPreview').outerHTML;window.print();};
+try{const d=JSON.parse(localStorage.getItem('asim-cv-pro')||'null');
+ if(d){['name','role','phone','email','city','about','exp','edu','skills'].forEach(f=>{if(d[f])$('f_'+f).value=d[f];});tpl=d.tpl||'t1';
+ document.querySelectorAll('.tpl').forEach(x=>x.classList.toggle('sel',x.dataset.t===tpl));}}catch(e){}
+render();
+</script></body></html>
