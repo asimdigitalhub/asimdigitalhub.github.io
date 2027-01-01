@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your 2027 Will Be.. | Asim Digital Hub</title>
+<meta name="description" content="Tap the board and see what your 2027 will be! A fun game by Asim Safeer, Asim Digital Hub.">
+<meta property="og:title" content="Your 2027 Will Be.. 😂">
+<meta property="og:description" content="Board ko tap karo aur dekho tumhara 2027 kaisa hoga!">
+<meta property="og:image" content="https://asimdigitalhub.com/assets/asim.jpg">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:linear-gradient(180deg,#0b1220,#132a1e);color:#fff;min-height:100vh;text-align:center;overflow-x:hidden}
+h1{padding:26px 12px 4px;font-size:2rem}
+.sub{color:#aeb9cc;padding:0 12px}
+.stage{position:relative;height:62vh;max-width:520px;margin:0 auto}
+.rope{position:absolute;top:0;left:50%;width:4px;height:180px;background:#d4af37;transform-origin:top center}
+.boardwrap{position:absolute;top:0;left:50%;transform-origin:top center;transform:translateX(-50%)}
+.board{margin-top:180px;background:linear-gradient(135deg,#1c2b47,#131c30);border:3px solid #d4af37;border-radius:22px;padding:34px 22px;min-width:280px;cursor:pointer;box-shadow:0 18px 40px rgba(0,0,0,.5);user-select:none}
+.emoji{font-size:4.2rem;line-height:1.1}
+.result{font-size:1.35rem;font-weight:800;margin-top:10px;min-height:2em}
+.hint{color:#25d366;font-weight:700;margin-top:8px}
+.btn{display:inline-block;background:#25d366;color:#06281a;font-weight:800;text-decoration:none;padding:14px 26px;border-radius:14px;margin:8px 4px}
+.btn2{display:inline-block;background:transparent;color:#d4af37;border:2px solid #d4af37;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:14px;margin:8px 4px}
+footer{color:#8b96ad;padding:18px;font-size:.9rem}
+footer a{color:#d4af37}
+@keyframes swing{0%{transform:translateX(-50%) rotate(0)}15%{transform:translateX(-50%) rotate(14deg)}35%{transform:translateX(-50%) rotate(-11deg)}55%{transform:translateX(-50%) rotate(7deg)}75%{transform:translateX(-50%) rotate(-4deg)}100%{transform:translateX(-50%) rotate(0)}}
+.swinging{animation:swing 1.6s ease-in-out}
+</style></head><body>
+<h1>Your 2027 will be..</h1>
+<p class="sub">Board ko tap karo ya SPACE dabao — dekho tumhara 2027 kaisa hoga! 😂</p>
+<div class="stage">
+<div class="boardwrap" id="wrap">
+<div class="board" id="board">
+<div class="emoji" id="emoji">🎯</div>
+<div class="result" id="result">Me in 2027 😂</div>
+<div class="hint">👆 Tap to Swing</div>
+</div>
+</div>
+</div>
+<a class="btn" id="share" href="#" target="_blank">📲 WhatsApp par Share karo</a>
+<a class="btn2" href="https://asimdigitalhub.github.io/portfolio/">👤 Asim Safeer — Portfolio</a>
+<footer>Made by <a href="https://asimdigitalhub.github.io/portfolio/">Asim Safeer</a> · Asim Digital Hub · WhatsApp <a href="https://wa.me/923408426817">0340 8426817</a></footer>
+<script>
+const outcomes=[
+["💍","Shaadi wala saal! 😂💍"],["💰","Paisay hi paisay! 💰🤑"],["✈️","Foreign trip pakka! ✈️🌍"],
+["🏆","Kamyabi ka saal! 🏆🔥"],["📱","Naya phone milega! 📱✨"],["🚗","Gaari aayegi! 🚗💨"],
+["💼","Nayi job / business! 💼🚀"],["🎓","Degree complete! 🎓🎉"],["🏠","Apna ghar! 🏠❤️"],
+["😴","Neend hi neend! 😴😂"],["🍔","Khana peena full! 🍔😋"],["❤️","Mohabbat wala saal! ❤️🥰"],
+["📈","Business growth! 📈💸"],["🌟","Star banoge! 🌟😎"],["🎮","Gaming ka saal! 🎮🏅"]
+];
+let busy=false;
+function swing(){
+ if(busy)return; busy=true;
+ const wrap=document.getElementById('wrap'), em=document.getElementById('emoji'), rs=document.getElementById('result');
+ wrap.classList.remove('swinging'); void wrap.offsetWidth; wrap.classList.add('swinging');
+ let i=0; const spin=setInterval(()=>{const o=outcomes[Math.floor(Math.random()*outcomes.length)];em.textContent=o[0];rs.textContent=o[1];i++;},110);
+ setTimeout(()=>{clearInterval(spin);const o=outcomes[Math.floor(Math.random()*outcomes.length)];em.textContent=o[0];rs.textContent='2027: '+o[1];busy=false;
+ document.getElementById('share').href='https://wa.me/?text='+encodeURIComponent('Mera 2027 hoga: '+o[0]+' '+o[1]+' Tum bhi try karo 👉 https://asimdigitalhub.github.io/2027/');
+ },1600);
+}
+document.getElementById('board').addEventListener('click',swing);
+document.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();swing();}});
+</script></body></html>
