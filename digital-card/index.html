@@ -7,10 +7,10 @@
 <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,sans-serif;background:#070d1a;color:#e8edf5;min-height:100vh}
+body{font-family:system-ui,sans-serif;background:#070d1a;color:#e8edf5;min-height:100vh;overflow-x:hidden}
 .wrap{max-width:980px;margin:0 auto;padding:20px 16px 50px}
 h1{text-align:center;font-size:1.8rem}.sub{text-align:center;color:#9fb0c9;margin:6px 0 20px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:760px){.grid{grid-template-columns:1fr}.grid>div:last-child{order:-1}.card{position:static}}
 .panel{background:#101a2e;border:1px solid #22345a;border-radius:18px;padding:18px}
 label{display:block;font-size:.82rem;color:#9fb0c9;margin:12px 0 4px;font-weight:700}
 input,textarea,select{width:100%;background:#0a1222;border:1px solid #2a3d66;color:#fff;border-radius:10px;padding:11px;font-size:.95rem}
@@ -22,7 +22,7 @@ input,textarea,select{width:100%;background:#0a1222;border:1px solid #2a3d66;col
 .card{background:linear-gradient(180deg,#0d1b33,#081426);border:1px solid #22345a;border-radius:26px;padding:28px 20px;text-align:center;position:sticky;top:16px}
 .card img.dp{width:118px;height:118px;border-radius:50%;object-fit:cover;border:3px solid var(--ac,#22c55e)}
 .card h2{font-size:1.7rem;margin-top:12px}.card .role{color:#9fb0c9}
-.icons{display:flex;justify-content:center;gap:12px;margin:18px 0}
+.icons{display:flex;justify-content:center;gap:10px;margin:18px 0;flex-wrap:wrap}
 .icons a{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:1.35rem;text-decoration:none;background:#16263f;border:1px solid #2a3d66}
 .about{background:#101f38;border-radius:16px;padding:16px;text-align:left;color:#d7e2f2;line-height:1.55}
 #qr{display:grid;place-items:center;margin:16px auto 4px;background:#fff;padding:10px;border-radius:14px;width:fit-content}
